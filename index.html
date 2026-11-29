@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="신분평 에피트 더웨이시티 모델하우스 위치, 방문예약, 타입별 분양가와 평면도 안내"><title>신분평 에피트 더웨이시티 | 내집다오</title><style>
+:root{color-scheme:light;--ink:#142c28;--green:#12332d;--gold:#ebcb86;--muted:#4b5d56;--line:#dce4db;--paper:#f7f8f4;--gold-deep:#8a6a22;--gold-paper:#fbf3de;--gold-line:#e8d5a8}
+*{box-sizing:border-box}
+html{scroll-padding-top:16px}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.65 "Noto Sans KR","Malgun Gothic",system-ui,sans-serif;word-break:keep-all}
+a{color:inherit;text-underline-offset:4px}
+a:focus-visible{outline:3px solid #ad7419;outline-offset:3px}
+header{border-bottom:1px solid var(--line);background:#fff}
+.header-inner{max-width:1200px;margin:auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--green)}
+.header-inner strong{font-size:21px;letter-spacing:-.04em}
+.header-inner a{font-weight:800;text-decoration:none}
+main{max-width:1200px;margin:auto;padding:24px 24px 40px}
+.hero{display:grid;grid-template-columns:minmax(0, .91fr) minmax(0,1.09fr);border-radius:22px;overflow:hidden;background:var(--green);color:white;box-shadow:0 12px 36px #142c281c}
+.copy{padding:clamp(24px,4.2vw,54px);align-self:center}
+h1,h2{line-height:1.18;letter-spacing:-.055em;margin:0}
+h1{font-size:clamp(34px,4.5vw,60px);margin-bottom:22px}
+h2{font-size:clamp(26px,3.2vw,37px);margin-bottom:16px}
+.hero figure{margin:0;position:relative;min-width:0}
+.hero img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 61%;position:absolute}
+.hero figcaption{position:absolute;bottom:10px;right:12px;background:#152723e8;color:#fff;border-radius:5px;padding:3px 8px;font-size:12px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 15px;border:1px solid transparent;border-radius:9px;text-decoration:none;text-align:center;font-weight:800;font-size:14px;background:#e9f0eb;color:var(--green)}
+.btn.reserve{background:var(--gold);color:#25200f}
+.btn:hover{filter:brightness(.94)}
+.quick{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font-size:14px}
+.section-nav{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:16px}
+.section-nav a{display:grid;place-items:center;min-height:46px;padding:7px 8px;border:1px solid #bdcec1;border-radius:9px;background:white;text-align:center;text-decoration:none;font-size:14px;font-weight:750}
+.section-nav a:hover{background:#e7efe8;border-color:#809d88}
+.section-nav a[href="#location"]{background:var(--gold);border-color:#c8a351;color:#25200f}
+.section-nav a[href="#location"]:hover{background:#e3bf70}
+@media(max-width:950px){.section-nav{grid-template-columns:repeat(4,minmax(0,1fr))}}
+section{margin-top:clamp(36px,6vw,72px)}
+p{margin:7px 0}
+.note{color:var(--muted);font-size:14px}
+.card,.metrics div,.panel{background:white;border:1px solid var(--line);border-radius:14px}
+.card{overflow:hidden}
+.panel,.metrics div,.location{padding:clamp(14px,2.6vw,28px)}
+#scale{text-align:center}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.metrics strong,.metrics span{display:block}
+.metrics strong{font-size:clamp(16px,3.4vw,33px);letter-spacing:-.04em}
+.size-card h3{margin:0 0 7px;font-size:16px}
+.size-card ul{list-style:none;padding:0;margin:0;font-size:14px}
+.size-card b{margin-inline-start:4px;font-variant-numeric:tabular-nums}
+@media(max-width:650px){
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .size-card{grid-column:1/-1}
+  .size-card ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+}
+.metrics span{color:var(--muted);font-size:14px}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.plan{margin:0}
+.plan h3{margin:0;padding:12px 18px;background:var(--green);color:#fff;text-align:center;font-size:clamp(20px,3vw,25px);font-weight:850;line-height:1.25;letter-spacing:-.025em;border-bottom:3px solid var(--gold)}
+.plan a{display:block}
+.plan img{display:block;width:auto;max-width:100%;height:auto;margin:auto}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:clamp(14px,2.7vw,16px);font-variant-numeric:tabular-nums}
+thead{background:#e5eee7}
+th,td{padding:11px 12px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+tbody tr:last-child>*{border-bottom:0}
+.location{background:#edf3ed}
+.location h3{margin:0;font-size:19px}
+.location>.btn{background:white;margin-top:6px;border-color:var(--line)}
+.visit-steps{padding-left:1.35rem;margin-bottom:0}
+.visit-steps li+li{margin-top:5px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding:18px 0;color:var(--muted);font-size:14px}
+@media(max-width:650px){
+  .header-inner{padding:11px 15px}
+  main{padding:12px 12px 30px}
+  .hero{grid-template-columns:1fr;border-radius:15px}
+  .copy{padding:22px}
+  .hero figure{aspect-ratio:1300/726}
+  .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .actions .btn{padding:8px 4px}
+  .section-nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .section-nav a{min-height:44px;padding:6px 4px;font-size:13px}
+  .plans{grid-template-columns:1fr}
+  th,td{padding:9px 8px}
+}
+.area-guide{margin:0 0 12px}
+.area-guide img{display:block;width:100%;height:auto}
+.area-guide figcaption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px 16px;color:var(--muted);font-size:14px}
+
+/* ── 1순위 · 무순위 395세대 접수 띠배너 ───────────────── */
+.ribbon{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px 10px;padding:9px 16px;background:var(--gold);color:#25200f;text-decoration:none;text-align:center;font-size:14.5px;font-weight:750;line-height:1.45;border-bottom:1px solid #c8a351}
+.ribbon:hover{background:#e6c47c}
+.ribbon strong{font-weight:850;letter-spacing:-.02em}
+.ribbon-tag{background:#25200f;color:var(--gold);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:850;letter-spacing:.04em}
+.ribbon-sub{font-size:13px;font-weight:700;color:#4a3a13;white-space:nowrap}
+.ribbon-sub::before{content:"·";margin-right:6px;color:#6b551f}
+.ribbon-cta{font-weight:850;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+@media(max-width:650px){
+  .ribbon{gap:2px 8px;padding:8px 12px;font-size:13.5px}
+  .ribbon-sub,.ribbon-cta{display:none}
+}
+
+/* ── 1순위 · #notice 접수 안내 섹션 ───────────────────── */
+.kicker{margin:0 0 5px;color:var(--gold-deep);font-size:12.5px;font-weight:850;letter-spacing:.16em;text-transform:uppercase}
+.notice-steps{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px;counter-reset:step}
+.notice-steps li{position:relative;background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:12px;padding:13px 16px 13px 52px;counter-increment:step}
+.notice-steps li::before{content:counter(step);position:absolute;left:14px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--green);color:var(--gold);display:grid;place-items:center;font-size:13px;font-weight:850}
+.notice-steps b{display:block;font-size:15.5px;color:var(--green);letter-spacing:-.02em}
+.notice-steps span{display:block;margin-top:3px;color:var(--muted);font-size:14px;line-height:1.6}
+.notice-check{margin-top:10px;padding:clamp(15px,2.6vw,24px);background:#fff;border:1px solid var(--line);border-radius:14px}
+.notice-check h3{margin:0 0 9px;font-size:17px;letter-spacing:-.03em}
+.notice-check ul{margin:0;padding-left:1.1em;font-size:14.5px;line-height:1.62}
+.notice-check li+li{margin-top:5px}
+.notice-check b{color:var(--green)}
+.notice-count{margin:10px 0 0;padding:10px 14px;background:var(--gold-paper);border:1px solid var(--gold-line);border-radius:10px;color:#5c4a1e;font-size:14px;font-weight:750}
+.notice-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+
+@media(min-width:901px){
+  .notice-check ul{columns:2;column-gap:34px}
+  .notice-check li{break-inside:avoid}
+  .notice-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .notice-steps li{padding-left:48px}
+  .notice-steps li::before{left:13px}
+}
+
+/* ── 5순위 · 히어로 핵심 숫자 3칸 ─────────────────────── */
+.hero-facts{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:20px 0 0;padding:16px 0 0;border-top:1px solid #ffffff2e}
+.hero-facts li{min-width:0}
+.hero-facts a{display:block;text-decoration:none;color:inherit}
+.hero-facts a:hover b{text-decoration:underline;text-underline-offset:3px}
+.hero-facts b{display:block;font-size:clamp(18px,2.3vw,26px);line-height:1.15;letter-spacing:-.045em;color:var(--gold);font-weight:850}
+.hero-facts em{font-style:normal;font-size:.62em;font-weight:800;margin-left:2px;letter-spacing:-.02em}
+.hero-facts .fact-label{display:block;margin-top:4px;color:#cfe0d4;font-size:12.5px;font-weight:700;line-height:1.4}
+@media(max-width:650px){
+  .hero-facts{gap:6px;margin-top:16px;padding-top:13px}
+  .notice-steps li{padding:11px 13px 11px 46px}
+  .notice-steps li::before{left:12px;top:11px;width:22px;height:22px;font-size:12px}
+  .notice-steps b{font-size:15px}
+  .notice-steps span{font-size:13.5px}
+  .notice-check ul{font-size:14px}
+  .notice-count{font-size:13.5px}
+  .hero-facts b{font-size:19px}
+  .hero-facts .fact-label{font-size:11.5px}
+}
+
+/* ── 5순위 · 분양가 표 강조 ───────────────────────────── */
+.price-summary{margin:0 0 10px;padding:10px 14px;background:var(--gold-paper);border:1px solid var(--gold-line);border-radius:10px;color:#5c4a1e;font-size:14.5px;line-height:1.5}
+.price-summary strong{color:#3a2d0d}
+.price-summary span{color:#6b551f;font-size:13.5px}
+.price-badge{display:inline-block;margin-left:5px;padding:1px 7px;border-radius:999px;background:var(--gold);color:#25200f;font-size:11.5px;font-weight:850;vertical-align:1px;letter-spacing:.02em}
+tbody tr.is-highlight>*{background:#fdf6e6}
+tbody tr.is-highlight th{font-weight:850;color:#3a2d0d}
+tbody tr.is-highlight td{font-weight:800}
+.premium-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.premium-grid h3{margin:4px 0 0;font-size:18px}
+.premium-grid p{color:var(--muted);font-size:14px}
+.premium-number{color:#75511b;font-size:14px;font-weight:800}
+@media(max-width:650px){.premium-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.contract-terms{margin-top:24px}
+.contract-terms h3{margin:0;font-size:23px}
+.contract-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.contract-grid dt{font-weight:800}
+.contract-grid strong{font-size:22px;color:var(--green)}
+.contract-grid dd{margin:6px 0 0}
+@media(max-width:650px){.contract-grid{grid-template-columns:1fr}}
+.sales-callout{margin-top:20px;padding:clamp(18px,3vw,30px);border-radius:14px;background:var(--green);color:white}
+.sales-callout h3{margin:0;font-size:clamp(19px,3vw,23px);line-height:1.35}
+.sales-callout p{margin:8px 0 14px;color:#eef4ef}
+.site-footer{padding:clamp(20px,4vw,36px);background:#e7efe9;border:1px solid var(--line);border-radius:14px}
+.site-footer h2{font-size:clamp(17px,2.6vw,22px);margin:12px 0;color:var(--ink)}
+.footer-phone{color:var(--green);font-size:clamp(21px,3.6vw,28px);font-weight:850;text-decoration:none}
+.site-footer p:last-child{margin-top:13px}
+
+/* ── 2순위 · 하단 고정 2단 바 ─────────────────────────── */
+main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.bottom-bar{position:fixed;z-index:30;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#fffffff2;-webkit-backdrop-filter:saturate(1.4) blur(6px);backdrop-filter:saturate(1.4) blur(6px);border-top:1px solid var(--line);box-shadow:0 -4px 18px #142c2814}
+.bottom-bar a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:52px;border-radius:11px;text-decoration:none;font-size:15px;font-weight:850;letter-spacing:-.03em;white-space:nowrap}
+.bottom-bar a:hover{filter:brightness(.94)}
+.bottom-bar a:active{transform:translateY(1px)}
+.bottom-bar .bar-call{background:var(--green);color:#fff}
+.bottom-bar .bar-reserve{background:var(--gold);color:#25200f;border:1px solid #c8a351}
+.bottom-bar .bar-ico{font-size:17px;line-height:1}
+@media(min-width:901px){
+  .bottom-bar{grid-template-columns:repeat(2,minmax(0,300px));justify-content:center;gap:12px;padding:9px 24px calc(9px + env(safe-area-inset-bottom))}
+  .bottom-bar a{min-height:50px;font-size:15px}
+}
+@media(max-width:400px){.bottom-bar a{font-size:14px;gap:5px;min-height:50px}}
+</style><link rel="preconnect" href="https://www.googletagmanager.com">
+<!-- 내집다오 공통 분석: assets/config.js 에 GA4 / 네이버 애널리틱스 ID를 한 줄로 넣으면 켜집니다.
+     n_query·n_keyword·n_rank 등 광고 자동추적 파라미터 보존과 CTA 클릭 기록은 assets/app.js 가 담당합니다. -->
+<script src="./assets/config.js"></script>
+<script src="./assets/app.js" defer></script>
+</head><body data-page="epit">
+<a class="ribbon" id="deadline-ribbon" data-track="cta_notice" data-place="ribbon" href="#notice" aria-label="무순위 395세대 접수 안내 섹션으로 이동">
+  <span class="ribbon-tag">무순위</span>
+  <strong>11/30(월) 09:00~17:30 청약홈 무순위 395세대 접수</strong>
+  <span class="ribbon-sub">당첨 발표 12/03 · 서류·계약 12/04</span>
+  <span class="ribbon-cta">접수 안내 ↓</span>
+</a>
+<header><div class="header-inner"><strong>내집다오</strong><a data-track="cta_call" data-place="header" href="tel:18440452">1844-0452</a></div></header><main>
+<div class="hero">
+  <div class="copy">
+    <h1>신분평 에피트<br>더웨이시티</h1>
+    <ul class="hero-facts" aria-label="핵심 분양 조건">
+      <li><b>1,000<em>만 원</em></b><span class="fact-label">1차 계약금</span></li>
+      <li><a href="#notice"><b>395<em>세대</em></b><span class="fact-label">무순위 · 11/30 접수</span></a></li>
+      <li><b>없음</b><span class="fact-label">전매·거주의무</span></li>
+    </ul>
+    <div class="actions">
+      <a class="btn reserve" data-track="cta_form" data-place="hero_reserve" href="https://naver.me/FP81M8tk" target="_blank" rel="noopener">모델하우스 방문예약</a>
+      <a class="btn" data-track="cta_call" data-place="hero_call" href="tel:18440452">1844-0452 전화상담</a>
+    </div>
+    <nav class="quick" aria-label="빠른 이동">
+      <a href="#location">지도·길찾기</a>
+      <a href="#prices">분양가·계약조건</a>
+      <a href="#plans">타입별 평면도</a>
+    </nav>
+  </div>
+  <figure>
+    <img src="assets/hero.webp" width="1300" height="726" fetchpriority="high" alt="신분평 에피트 더웨이시티 아파트 외관 투시도"><figcaption>공식 단지 투시도</figcaption>
+  </figure>
+</div>
+<nav class="section-nav" aria-label="분양 정보">
+<a href="#scale">사업규모</a><a href="#area">입지환경</a><a href="#site-plan">단지 배치도</a><a href="#plans">평형안내</a><a href="#premium">프리미엄 6</a><a href="#community">커뮤니티</a><a href="#prices">분양가·계약</a><a href="#location">방문예약</a>
+</nav>
+<section id="notice" aria-labelledby="notice-title">
+<p class="kicker">Notice · 공고번호 2026910294</p>
+<h2 id="notice-title">무순위 395세대 접수 안내</h2>
+<p class="note">2026.11.25(수) 입주자모집공고(무순위·사후 1차) 기준입니다. 접수 전 공고문을 꼭 확인해 주세요.</p>
+<ol class="notice-steps">
+  <li><b>접수 2026.11.30(월) 09:00 ~ 17:30</b><span>청약홈 PC·모바일에서만 신청할 수 있고 현장 접수는 없습니다. 17:30 이후에는 신청·취소가 불가합니다.</span></li>
+  <li><b>당첨자 발표 2026.12.03(목)</b><span>한국부동산원이 무작위 추첨으로 당첨자와 동·호수를 정합니다. 발표일 08:00 문자 안내, 청약홈에서도 확인할 수 있습니다.</span></li>
+  <li><b>서류 접수·계약 2026.12.04(금) 10:00 ~ 16:00</b><span>견본주택(청주시 상당구 용암동 2980번지)에서 진행됩니다. 당첨 다음 날 바로 서류와 계약을 마쳐야 하니 미리 준비해 주세요.</span></li>
+</ol>
+<div class="notice-check">
+  <h3>신청 전 확인할 것</h3>
+  <ul>
+    <li><b>대상</b> — 공고일 현재 전국에 거주하는 무주택세대구성원 (외국인 신청 불가)</li>
+    <li><b>인증서</b> — 공동인증서 또는 금융인증서만 사용할 수 있습니다. <b>네이버·KB국민·토스·신한·카카오 인증서는 사용할 수 없습니다.</b></li>
+    <li><b>준비</b> — 청약통장 가입은행에서 인터넷뱅킹 가입과 인증서를 미리 발급해 두세요.</li>
+    <li><b>신청</b> — 1인 1건만 가능하며, 2건 이상 중복 신청은 모두 무효입니다.</li>
+  </ul>
+</div>
+<p class="notice-count">무순위 공급 395세대 · 59B 24세대 · 75A 41세대 · 84A 254세대 · 112 76세대</p>
+<div class="notice-links">
+  <a class="btn reserve" data-track="cta_home" data-place="notice_applyhome" href="https://www.applyhome.co.kr" target="_blank" rel="noopener">청약홈 바로가기</a>
+  <a class="btn" data-track="cta_call" data-place="notice_call" href="tel:18440452">1844-0452 전화상담</a>
+</div>
+<p class="note">청약 자격과 제출 서류는 입주자모집공고문이 기준입니다. 자격·인증서 문의는 분양문의 1533-6700 또는 청약홈에서 확인해 주세요.</p>
+</section>
+<section id="scale"><h2>사업규모</h2><div class="metrics">
+<div><strong>992세대</strong><span>공급 규모</span></div><div><strong>지상 29층</strong><span>지하 2층</span></div><div class="size-card"><h3>전용면적별 공급 세대수</h3><ul><li>59㎡ 타입 <b>285세대</b></li><li>75㎡ 타입 <b>100세대</b></li><li>84㎡ 타입 <b>519세대</b></li><li>112㎡ 타입 <b>88세대</b></li></ul></div>
+</div>
+<p class="note"><strong>사업지</strong> 청주시 서원구 장성동 135번지 일원 (장성지구 A2블록)</p>
+<p class="note"><strong>시행</strong> 에이치엠서빈 · <strong>시공</strong> HL디앤아이한라</p>
+</section>
+<section id="area"><h2>입지환경</h2>
+<figure class="area-guide card">
+<a href="assets/orig/location-guide.jpg" target="_blank" rel="noopener"><img src="assets/location-guide.webp" width="1300" height="853" loading="lazy" decoding="async" alt="신분평 에피트 더웨이시티 사업지와 주변 교통·생활시설을 보여주는 공식 입지환경 지도"></a>
+<figcaption><a href="assets/orig/location-guide.jpg" target="_blank" rel="noopener">입지 안내 이미지 크게 보기</a><span>출처 <a href="https://brand.hldni.com/thewaycity/sub/environment">공식 입지환경 안내</a></span></figcaption>
+</figure>
+</section>
+<section id="site-plan" aria-labelledby="site-plan-title">
+<h2 id="site-plan-title">단지 배치도</h2>
+<figure class="area-guide card">
+<a href="assets/orig/site-plan.jpg" target="_blank" rel="noopener"><img src="assets/site-plan.webp" loading="lazy" decoding="async" width="1300" height="800" alt="신분평 에피트 더웨이시티 단지 배치도"></a>
+<figcaption><a href="assets/orig/site-plan.jpg" target="_blank" rel="noopener">단지 배치도 크게 보기</a><span>출처 신분평 에피트 더웨이시티 공식 분양 홈페이지</span></figcaption>
+</figure>
+</section>
+<section aria-labelledby="plans"><h2 id="plans">타입별 평면도</h2><p class="note">확장 기본형</p><div class="plans">
+<article class="card plan"><h3>59A 타입</h3><a href="assets/orig/59a.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="assets/59a.webp" width="780" height="606" alt="59A 확장 기본형 평면도"></a></article>
+<article class="card plan"><h3>59B 타입</h3><a href="assets/orig/59b.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="assets/59b.webp" width="616" height="652" alt="59B 확장 기본형 평면도"></a></article>
+<article class="card plan"><h3>75A 타입</h3><a href="assets/orig/75a.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="assets/75a.webp" width="801" height="590" alt="75A 확장 기본형 평면도"></a></article>
+<article class="card plan"><h3>75B 타입</h3><a href="assets/orig/75b.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="assets/75b.webp" width="610" height="652" alt="75B 확장 기본형 평면도"></a></article>
+<article class="card plan"><h3>84A 타입</h3><a href="assets/orig/84a.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="assets/84a.webp" width="688" height="503" alt="84A 확장 기본형 평면도"></a></article>
+<article class="card plan"><h3>84B 타입</h3><a href="assets/orig/84b.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="assets/84b.webp" width="600" height="574" alt="84B 확장 기본형 평면도"></a></article>
+<article class="card plan"><h3>112 타입</h3><a href="assets/orig/112.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="assets/112.webp" width="773" height="602" alt="112 확장 기본형 평면도"></a></article>
+</div><p class="note"><a href="https://brand.hldni.com/thewaycity/sub/unit" target="_blank" rel="noopener">공식 평면안내 및 옵션 보기</a></p></section>
+<section id="premium" aria-labelledby="premium-title">
+<h2 id="premium-title">프리미엄 6</h2>
+<ol class="premium-grid">
+<li class="panel"><span class="premium-number" aria-hidden="true">01</span><h3>청주 순환로 교통망</h3><p>청주 1·2·3순환로를 이용할 수 있는 입지</p></li>
+<li class="panel"><span class="premium-number" aria-hidden="true">02</span><h3>에피트 브랜드타운</h3><p>인근 단지와 함께 조성되는 3,948세대 규모의 브랜드타운</p></li>
+<li class="panel"><span class="premium-number" aria-hidden="true">03</span><h3>장성초 개교 예정</h3><p>2029년 9월 예정</p></li>
+<li class="panel"><span class="premium-number" aria-hidden="true">04</span><h3>생활 편의시설</h3><p>이마트와 무심천, 준주거시설 계획 등 주변 생활환경</p></li>
+<li class="panel"><span class="premium-number" aria-hidden="true">05</span><h3>분평2지구 개발 예정</h3><p>분평2지구 개발계획과 인접한 신흥 주거지역</p></li>
+<li class="panel"><span class="premium-number" aria-hidden="true">06</span><h3>주차 및 단지 편의</h3><p>공동주택 세대당 주차 약 1.48대 계획</p></li>
+</ol>
+<p class="note">개교 일정과 개발계획은 관계기관의 사정에 따라 변경될 수 있습니다. <a href="https://brand.hldni.com/thewaycity/sub/premium">공식 프리미엄 안내</a></p>
+</section>
+<section id="community">
+<h2>커뮤니티</h2>
+<figure class="area-guide card">
+<a href="assets/orig/community-plan.png" target="_blank" rel="noopener"><img src="assets/community-plan.webp" width="1209" height="862" loading="lazy" decoding="async" alt="신분평 에피트 더웨이시티 커뮤니티 배치도"></a>
+<figcaption><a href="assets/orig/community-plan.png" target="_blank" rel="noopener">커뮤니티 배치도 크게 보기</a></figcaption>
+</figure>
+<p class="note">시설 계획은 변경될 수 있습니다. <a href="https://brand.hldni.com/thewaycity/sub/community">공식 커뮤니티 안내</a></p>
+</section>
+<section aria-labelledby="prices"><h2 id="prices">분양가·계약 안내</h2><p class="note">타입별 최고 분양가 · 입주자모집공고 기준</p>
+<p class="price-summary"><strong>대표 타입 84A · 345세대 · 최고 5억 90만 원</strong><br><span>전 타입 최고 3억 9,590만 원(59A) ~ 6억 5,890만 원(112)</span></p>
+<div class="card"><table><thead><tr><th scope="col">타입</th><th scope="col">공급 세대</th><th scope="col">최고 분양가</th></tr></thead><tbody>
+<tr><td>59A</td><td>256</td><td>3억 9,590만 원</td></tr><tr><td>59B</td><td>29</td><td>3억 9,290만 원</td></tr><tr><td>75A</td><td>49</td><td>4억 6,090만 원</td></tr><tr><td>75B</td><td>51</td><td>4억 5,790만 원</td></tr><tr class="is-highlight"><th scope="row">84A<span class="price-badge">대표</span></th><td>345</td><td>5억 90만 원</td></tr><tr><td>84B</td><td>174</td><td>4억 9,890만 원</td></tr><tr><td>112</td><td>88</td><td>6억 5,890만 원</td></tr>
+</tbody></table></div><p class="note">층·동호별 공급금액은 다르며 발코니 확장비와 유상옵션은 별도입니다. <a href="https://brand.hldni.com/thewaycity/sub/gonggo" target="_blank" rel="noopener">입주자모집공고 보기</a></p><div class="contract-terms" aria-labelledby="contract-title">
+<h3 id="contract-title">계약조건</h3>
+<p class="note">입주자모집공고 기준 · 아파트 공급금액의 납부 비율</p>
+<dl class="contract-grid">
+  <div class="panel"><dt>계약금 <strong>10%</strong></dt><dd>계약 시 1차 1,000만 원<br>계약 후 30일 이내 2차 납부<br><span class="note">2차 금액은 계약금 10%에서 1,000만 원을 뺀 금액</span></dd></div>
+  <div class="panel"><dt>중도금 <strong>60%</strong></dt><dd>10%씩 총 6회 납부<br><span class="note">중도금 대출 이자후불제. 대출 가능 여부와 조건은 금융기관 심사에 따릅니다.</span></dd></div>
+  <div class="panel"><dt>잔금 <strong>30%</strong></dt><dd>입주 시 납부</dd></div>
+</dl>
+</div>
+<aside class="sales-callout" aria-labelledby="sales-callout-title">
+  <h3 id="sales-callout-title">지금 계약 가능한 동·호수와 계약조건을 전화로 확인하세요</h3>
+  <p>관심 타입을 말씀해 주시면 계약 가능한 세대와 해당 세대의 분양가, 발코니 확장비, 계약 시 필요한 금액을 안내해 드립니다.</p>
+  <a class="btn reserve" data-track="cta_call" data-place="prices_callout" href="tel:18440452">내집다오 1844-0452 전화상담</a>
+</aside></section>
+<section id="location" aria-labelledby="location-title">
+  <h2 id="location-title">모델하우스 방문예약</h2>
+  <div class="card location">
+    <h3>충북 청주시 상당구 용암동 2980번지</h3>
+    <p class="note">내비게이션에서 위 주소를 검색해 주세요.</p>
+    <a class="btn" data-track="cta_map" data-place="location_map" href="https://map.naver.com/p/search/청주시%20상당구%20용암동%202980" target="_blank" rel="noopener">네이버 지도·길찾기</a>
+    <div class="actions"><a class="btn reserve" data-track="cta_form" data-place="location_form" href="https://naver.me/FP81M8tk" target="_blank" rel="noopener">네이버폼 방문예약</a><a class="btn" data-track="cta_call" data-place="location_call" href="tel:18440452">1844-0452 전화상담</a></div>
+    <ol class="visit-steps">
+      <li>네이버폼에 방문 희망 날짜와 시간을 남겨 주세요.</li>
+      <li>방문 가능 시간과 주차장 입구는 전화로 확인해 주세요.</li>
+    </ol>
+  </div>
+</section>
+<footer class="site-footer" aria-labelledby="footer-title">
+  <a class="footer-phone" data-track="cta_call" data-place="footer" href="tel:18440452">대표번호 1844-0452</a>
+  <h2 id="footer-title">신분평 에피트 더웨이시티 분양 안내</h2>
+  <p>사이트 운영자 오정미 · 내집다오 분양상담</p>
+  <p>분양 상담과 모델하우스 방문예약을 위한 안내 페이지입니다.</p>
+  <p>현재 분양조건과 계약 가능한 세대는 상담 시 확인해 주세요.</p>
+  <p>분양 자료와 평면도 출처 <a href="https://brand.hldni.com/thewaycity/" target="_blank" rel="noopener">신분평 에피트 더웨이시티 공식 분양 홈페이지</a></p>
+  <p><a href="privacy.html">개인정보처리방침</a> · 개인정보 보호책임자 오정미</p>
+</footer>
+</main>
+<nav class="bottom-bar" aria-label="전화상담 및 방문예약">
+  <a class="bar-call" data-track="cta_call" data-place="bottom_bar" href="tel:18440452" aria-label="1844-0452 전화상담"><span class="bar-ico" aria-hidden="true">☎</span>1844-0452 전화상담</a>
+  <a class="bar-reserve" data-track="cta_form" data-place="bottom_bar" href="https://naver.me/FP81M8tk" target="_blank" rel="noopener" aria-label="네이버폼 모델하우스 방문예약 (새 탭)"><span class="bar-ico" aria-hidden="true">📝</span>방문예약</a>
+</nav>
+<script>
+  /* 무순위 접수(11/30) 안내는 서류·계약일(12/04)까지 노출하고 2026-12-05 00:00(KST)부터 자동으로 숨깁니다. */
+  (function () {
+    var CLOSE_AT = new Date('2026-12-05T00:00:00+09:00').getTime();
+    if (Date.now() < CLOSE_AT) return;
+    var ribbon = document.getElementById('deadline-ribbon');
+    if (ribbon) ribbon.remove();
+    var notice = document.getElementById('notice');
+    if (notice) notice.remove();
+    var factLink = document.querySelector('.hero-facts a[href="#notice"]');
+    if (factLink) {
+      factLink.setAttribute('href', '#prices');
+      var label = factLink.querySelector('.fact-label');
+      if (label) label.textContent = '무순위 접수 종료';
+    }
+  })();
+</script>
+</body></html>
