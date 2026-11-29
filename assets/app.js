@@ -115,12 +115,13 @@
 
   /* ---------- 5. 네이버 애널리틱스 ---------- */
   if (CFG.naverAnalyticsId) {
+    // wcslog.js 가 로드되는 즉시 페이지뷰를 보낼 수 있으므로, wa 값은 스크립트 삽입 전에 설정합니다.
+    window.wcs_add = window.wcs_add || {};
+    window.wcs_add["wa"] = CFG.naverAnalyticsId;
     var ns = document.createElement("script");
     ns.async = true;
     ns.src = "https://wcs.naver.net/wcslog.js";
     ns.onload = function () {
-      window.wcs_add = window.wcs_add || {};
-      window.wcs_add["wa"] = CFG.naverAnalyticsId;
       if (window.wcs) {
         window.wcs.inflow();
         window.wcs_do();
