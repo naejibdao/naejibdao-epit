@@ -82,42 +82,6 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:18px 0;color:var
 .area-guide img{display:block;width:100%;height:auto}
 .area-guide figcaption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px 16px;color:var(--muted);font-size:14px}
 
-/* ── 1순위 · 무순위 395세대 접수 띠배너 ───────────────── */
-.ribbon{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px 10px;padding:9px 16px;background:var(--gold);color:#25200f;text-decoration:none;text-align:center;font-size:14.5px;font-weight:750;line-height:1.45;border-bottom:1px solid #c8a351}
-.ribbon:hover{background:#e6c47c}
-.ribbon strong{font-weight:850;letter-spacing:-.02em}
-.ribbon-tag{background:#25200f;color:var(--gold);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:850;letter-spacing:.04em}
-.ribbon-sub{font-size:13px;font-weight:700;color:#4a3a13;white-space:nowrap}
-.ribbon-sub::before{content:"·";margin-right:6px;color:#6b551f}
-.ribbon-cta{font-weight:850;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
-@media(max-width:650px){
-  .ribbon{gap:2px 8px;padding:8px 12px;font-size:13.5px}
-  .ribbon-sub,.ribbon-cta{display:none}
-}
-
-/* ── 1순위 · #notice 접수 안내 섹션 ───────────────────── */
-.kicker{margin:0 0 5px;color:var(--gold-deep);font-size:12.5px;font-weight:850;letter-spacing:.16em;text-transform:uppercase}
-.notice-steps{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px;counter-reset:step}
-.notice-steps li{position:relative;background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:12px;padding:13px 16px 13px 52px;counter-increment:step}
-.notice-steps li::before{content:counter(step);position:absolute;left:14px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--green);color:var(--gold);display:grid;place-items:center;font-size:13px;font-weight:850}
-.notice-steps b{display:block;font-size:15.5px;color:var(--green);letter-spacing:-.02em}
-.notice-steps span{display:block;margin-top:3px;color:var(--muted);font-size:14px;line-height:1.6}
-.notice-check{margin-top:10px;padding:clamp(15px,2.6vw,24px);background:#fff;border:1px solid var(--line);border-radius:14px}
-.notice-check h3{margin:0 0 9px;font-size:17px;letter-spacing:-.03em}
-.notice-check ul{margin:0;padding-left:1.1em;font-size:14.5px;line-height:1.62}
-.notice-check li+li{margin-top:5px}
-.notice-check b{color:var(--green)}
-.notice-count{margin:10px 0 0;padding:10px 14px;background:var(--gold-paper);border:1px solid var(--gold-line);border-radius:10px;color:#5c4a1e;font-size:14px;font-weight:750}
-.notice-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-
-@media(min-width:901px){
-  .notice-check ul{columns:2;column-gap:34px}
-  .notice-check li{break-inside:avoid}
-  .notice-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-  .notice-steps li{padding-left:48px}
-  .notice-steps li::before{left:13px}
-}
-
 /* ── 5순위 · 히어로 핵심 숫자 3칸 ─────────────────────── */
 .hero-facts{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:20px 0 0;padding:16px 0 0;border-top:1px solid #ffffff2e}
 .hero-facts li{min-width:0}
@@ -128,12 +92,6 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:18px 0;color:var
 .hero-facts .fact-label{display:block;margin-top:4px;color:#cfe0d4;font-size:12.5px;font-weight:700;line-height:1.4}
 @media(max-width:650px){
   .hero-facts{gap:6px;margin-top:16px;padding-top:13px}
-  .notice-steps li{padding:11px 13px 11px 46px}
-  .notice-steps li::before{left:12px;top:11px;width:22px;height:22px;font-size:12px}
-  .notice-steps b{font-size:15px}
-  .notice-steps span{font-size:13.5px}
-  .notice-check ul{font-size:14px}
-  .notice-count{font-size:13.5px}
   .hero-facts b{font-size:19px}
   .hero-facts .fact-label{font-size:11.5px}
 }
@@ -186,19 +144,13 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 <script src="./assets/config.js"></script>
 <script src="./assets/app.js" defer></script>
 </head><body data-page="epit">
-<a class="ribbon" id="deadline-ribbon" data-track="cta_notice" data-place="ribbon" href="#notice" aria-label="무순위 395세대 접수 안내 섹션으로 이동">
-  <span class="ribbon-tag">무순위</span>
-  <strong>11/30(월) 09:00~17:30 청약홈 무순위 395세대 접수</strong>
-  <span class="ribbon-sub">당첨 발표 12/03 · 서류·계약 12/04</span>
-  <span class="ribbon-cta">접수 안내 ↓</span>
-</a>
 <header><div class="header-inner"><strong>내집다오</strong><a data-track="cta_call" data-place="header" href="tel:18440452">1844-0452</a></div></header><main>
 <div class="hero">
   <div class="copy">
     <h1>신분평 에피트<br>더웨이시티</h1>
     <ul class="hero-facts" aria-label="핵심 분양 조건">
       <li><b>1,000<em>만 원</em></b><span class="fact-label">1차 계약금</span></li>
-      <li><a href="#notice"><b>395<em>세대</em></b><span class="fact-label">무순위 · 11/30 접수</span></a></li>
+      <li><a href="#scale"><b>992<em>세대</em></b><span class="fact-label">단지 규모</span></a></li>
       <li><b>없음</b><span class="fact-label">전매·거주의무</span></li>
     </ul>
     <div class="actions">
@@ -218,31 +170,6 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 <nav class="section-nav" aria-label="분양 정보">
 <a href="#scale">사업규모</a><a href="#area">입지환경</a><a href="#site-plan">단지 배치도</a><a href="#plans">평형안내</a><a href="#premium">프리미엄 6</a><a href="#community">커뮤니티</a><a href="#prices">분양가·계약</a><a href="#location">방문예약</a>
 </nav>
-<section id="notice" aria-labelledby="notice-title">
-<p class="kicker">Notice · 공고번호 2026910294</p>
-<h2 id="notice-title">무순위 395세대 접수 안내</h2>
-<p class="note">2026.11.25(수) 입주자모집공고(무순위·사후 1차) 기준입니다. 접수 전 공고문을 꼭 확인해 주세요.</p>
-<ol class="notice-steps">
-  <li><b>접수 2026.11.30(월) 09:00 ~ 17:30</b><span>청약홈 PC·모바일에서만 신청할 수 있고 현장 접수는 없습니다. 17:30 이후에는 신청·취소가 불가합니다.</span></li>
-  <li><b>당첨자 발표 2026.12.03(목)</b><span>한국부동산원이 무작위 추첨으로 당첨자와 동·호수를 정합니다. 발표일 08:00 문자 안내, 청약홈에서도 확인할 수 있습니다.</span></li>
-  <li><b>서류 접수·계약 2026.12.04(금) 10:00 ~ 16:00</b><span>견본주택(청주시 상당구 용암동 2980번지)에서 진행됩니다. 당첨 다음 날 바로 서류와 계약을 마쳐야 하니 미리 준비해 주세요.</span></li>
-</ol>
-<div class="notice-check">
-  <h3>신청 전 확인할 것</h3>
-  <ul>
-    <li><b>대상</b> — 공고일 현재 전국에 거주하는 무주택세대구성원 (외국인 신청 불가)</li>
-    <li><b>인증서</b> — 공동인증서 또는 금융인증서만 사용할 수 있습니다. <b>네이버·KB국민·토스·신한·카카오 인증서는 사용할 수 없습니다.</b></li>
-    <li><b>준비</b> — 청약통장 가입은행에서 인터넷뱅킹 가입과 인증서를 미리 발급해 두세요.</li>
-    <li><b>신청</b> — 1인 1건만 가능하며, 2건 이상 중복 신청은 모두 무효입니다.</li>
-  </ul>
-</div>
-<p class="notice-count">무순위 공급 395세대 · 59B 24세대 · 75A 41세대 · 84A 254세대 · 112 76세대</p>
-<div class="notice-links">
-  <a class="btn reserve" data-track="cta_home" data-place="notice_applyhome" href="https://www.applyhome.co.kr" target="_blank" rel="noopener">청약홈 바로가기</a>
-  <a class="btn" data-track="cta_call" data-place="notice_call" href="tel:18440452">1844-0452 전화상담</a>
-</div>
-<p class="note">청약 자격과 제출 서류는 입주자모집공고문이 기준입니다. 자격·인증서 문의는 분양문의 1533-6700 또는 청약홈에서 확인해 주세요.</p>
-</section>
 <section id="scale"><h2>사업규모</h2><div class="metrics">
 <div><strong>992세대</strong><span>공급 규모</span></div><div><strong>지상 29층</strong><span>지하 2층</span></div><div class="size-card"><h3>전용면적별 공급 세대수</h3><ul><li>59㎡ 타입 <b>285세대</b></li><li>75㎡ 타입 <b>100세대</b></li><li>84㎡ 타입 <b>519세대</b></li><li>112㎡ 타입 <b>88세대</b></li></ul></div>
 </div>
@@ -336,21 +263,4 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   <a class="bar-call" data-track="cta_call" data-place="bottom_bar" href="tel:18440452" aria-label="1844-0452 전화상담"><span class="bar-ico" aria-hidden="true">☎</span>1844-0452 전화상담</a>
   <a class="bar-reserve" data-track="cta_form" data-place="bottom_bar" href="https://naver.me/FP81M8tk" target="_blank" rel="noopener" aria-label="네이버폼 모델하우스 방문예약 (새 탭)"><span class="bar-ico" aria-hidden="true">📝</span>방문예약</a>
 </nav>
-<script>
-  /* 무순위 접수(11/30) 안내는 서류·계약일(12/04)까지 노출하고 2026-12-05 00:00(KST)부터 자동으로 숨깁니다. */
-  (function () {
-    var CLOSE_AT = new Date('2026-12-05T00:00:00+09:00').getTime();
-    if (Date.now() < CLOSE_AT) return;
-    var ribbon = document.getElementById('deadline-ribbon');
-    if (ribbon) ribbon.remove();
-    var notice = document.getElementById('notice');
-    if (notice) notice.remove();
-    var factLink = document.querySelector('.hero-facts a[href="#notice"]');
-    if (factLink) {
-      factLink.setAttribute('href', '#prices');
-      var label = factLink.querySelector('.fact-label');
-      if (label) label.textContent = '무순위 접수 종료';
-    }
-  })();
-</script>
 </body></html>
