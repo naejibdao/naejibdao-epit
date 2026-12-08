@@ -138,6 +138,22 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   .bottom-bar a{min-height:50px;font-size:15px}
 }
 @media(max-width:400px){.bottom-bar a{font-size:14px;gap:5px;min-height:50px}}
+
+/* ── 첫 화면 이벤트 팝업 · 방문예약 (2026-12-08) ────────── */
+.popup-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(0,0,0,.65);overflow-y:auto}
+.popup-overlay[hidden]{display:none}
+.popup-box{display:flex;flex-direction:column;gap:10px;width:88vw;max-width:400px;margin:auto}
+.popup-link{display:block;border-radius:12px;overflow:hidden;box-shadow:0 18px 48px rgba(0,0,0,.5);text-decoration:none}
+.popup-link img{display:block;width:100%;height:auto;max-height:74vh;object-fit:contain;background:#0b1a33}
+.popup-actions{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:10px}
+.popup-actions button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;padding:6px 10px;border:0;border-radius:999px;font:inherit;font-size:15px;font-weight:750;letter-spacing:-.02em;cursor:pointer;white-space:nowrap}
+.popup-hide{background:rgba(58,58,58,.85);color:#fff;border:1px solid rgba(255,255,255,.18)!important}
+.popup-close{background:#fff;color:#1f2937}
+.popup-actions button:hover{filter:brightness(1.06)}
+.popup-actions button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.popup-close .popup-x{font-size:12.5px;line-height:1;opacity:.75}
+html.popup-open{overflow:hidden}
+@media(max-width:400px){.popup-actions button{font-size:14px;min-height:50px}}
 </style><link rel="preconnect" href="https://www.googletagmanager.com">
 <!-- 내집다오 공통 분석: assets/config.js 에 GA4 / 네이버 애널리틱스 ID를 한 줄로 넣으면 켜집니다.
      n_query·n_keyword·n_rank 등 광고 자동추적 파라미터 보존과 CTA 클릭 기록은 assets/app.js 가 담당합니다. -->
@@ -263,4 +279,43 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   <a class="bar-call" data-track="cta_call" data-place="bottom_bar" href="tel:18440452" aria-label="1844-0452 전화상담"><span class="bar-ico" aria-hidden="true">☎</span>1844-0452 전화상담</a>
   <a class="bar-reserve" data-track="cta_form" data-place="bottom_bar" href="https://naver.me/FP81M8tk" target="_blank" rel="noopener" aria-label="네이버폼 모델하우스 방문예약 (새 탭)"><span class="bar-ico" aria-hidden="true">📝</span>방문예약</a>
 </nav>
+<!-- 첫 화면 이벤트 팝업: 이미지를 누르면 신분평 네이버 폼 방문예약이 새 창으로 열립니다. -->
+<div class="popup-overlay" id="epitPopup" role="dialog" aria-modal="true" aria-label="신분평 에피트 더웨이시티 방문예약 안내" hidden>
+  <div class="popup-box">
+    <a class="popup-link" href="https://naver.me/FP81M8tk" target="_blank" rel="noopener noreferrer" data-track="cta_form" data-place="popup_image" aria-label="신분평 에피트 더웨이시티 모델하우스 방문예약 - 네이버폼 새 창 열기">
+      <img src="assets/popup-epit.webp" width="1086" height="1448" decoding="async" alt="신분평 에피트 더웨이시티 선착순 동호지정 · 1차 계약금 1천만 원 · 모델하우스 방문예약">
+    </a>
+    <div class="popup-actions">
+      <button type="button" class="popup-hide">오늘 하루 보지 않기</button>
+      <button type="button" class="popup-close">닫기 <span class="popup-x" aria-hidden="true">✕</span></button>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var popup = document.getElementById("epitPopup");
+  if (!popup) return;
+  var KEY = "epit_popup_hide_until";
+  var DAY = 24 * 60 * 60 * 1000;
+  var until = 0;
+  try { until = parseInt(localStorage.getItem(KEY), 10) || 0; } catch (e) { until = 0; }
+  function closePopup() {
+    popup.hidden = true;
+    document.documentElement.classList.remove("popup-open");
+  }
+  if (until > Date.now()) { closePopup(); return; }
+  popup.hidden = false;
+  document.documentElement.classList.add("popup-open");
+  var hideBtn = popup.querySelector(".popup-hide");
+  var closeBtn = popup.querySelector(".popup-close");
+  if (hideBtn) hideBtn.addEventListener("click", function () {
+    try { localStorage.setItem(KEY, String(Date.now() + DAY)); } catch (e) {}
+    closePopup();
+  });
+  if (closeBtn) closeBtn.addEventListener("click", closePopup);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !popup.hidden) closePopup();
+  });
+})();
+</script>
 </body></html>
