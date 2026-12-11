@@ -6,19 +6,45 @@ html{scroll-padding-top:16px}
 body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.65 "Noto Sans KR","Malgun Gothic",system-ui,sans-serif;word-break:keep-all}
 a{color:inherit;text-underline-offset:4px}
 a:focus-visible{outline:3px solid #ad7419;outline-offset:3px}
-header{border-bottom:1px solid var(--line);background:#fff}
-.header-inner{max-width:1200px;margin:auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--green)}
-.header-inner strong{font-size:21px;letter-spacing:-.04em}
-.header-inner a{font-weight:800;text-decoration:none}
 main{max-width:1200px;margin:auto;padding:24px 24px 40px}
-.hero{display:grid;grid-template-columns:minmax(0, .91fr) minmax(0,1.09fr);border-radius:22px;overflow:hidden;background:var(--green);color:white;box-shadow:0 12px 36px #142c281c}
-.copy{padding:clamp(24px,4.2vw,54px);align-self:center}
 h1,h2{line-height:1.18;letter-spacing:-.055em;margin:0}
-h1{font-size:clamp(34px,4.5vw,60px);margin-bottom:22px}
 h2{font-size:clamp(26px,3.2vw,37px);margin-bottom:16px}
-.hero figure{margin:0;position:relative;min-width:0}
-.hero img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 61%;position:absolute}
-.hero figcaption{position:absolute;bottom:10px;right:12px;background:#152723e8;color:#fff;border-radius:5px;padding:3px 8px;font-size:12px}
+
+/* ── 첫 화면 히어로 · 핵심정보 시트 (2026-12-12 시안 반영) ───────── */
+.hero-top{position:relative;isolation:isolate;overflow:hidden;height:clamp(360px,56vh,520px);margin:0;color:#fff;background:#0b1d42}
+.hero-bg{position:absolute;inset:0;z-index:-1;display:block;width:100%;height:100%;object-fit:cover;object-position:center bottom}
+.hero-inner{position:relative;height:100%;display:flex;flex-direction:column;padding:clamp(14px,3.4vw,22px) 20px 0}
+.hero-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#fff}
+.hero-bar strong{font-size:23px;font-weight:800;line-height:1.25;letter-spacing:-.04em}
+.hero-bar a{font-size:21px;font-weight:800;line-height:1.25;letter-spacing:-.01em;text-decoration:none;color:#fff}
+.hero-title{margin:7vh 0 0;font-family:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif;font-weight:700;font-size:clamp(34px,12.3vw,52px);line-height:1.12;letter-spacing:-.02em;text-align:center;color:#fff}
+.hero-title span{display:block}
+.top-sheet{margin:0;background:#fdf5e0;color:#152238;padding:26px 0 22px}
+.top-sheet-inner{max-width:760px;margin:0 auto;padding:0 14px}
+.specs{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:0}
+.specs li{min-width:0;padding:0 4px;text-align:center}
+.specs li+li{border-left:1px solid rgba(21,34,56,.4)}
+.spec-label{display:block;white-space:nowrap;font-size:clamp(12px,3.5vw,15px);font-weight:600;line-height:1.3;letter-spacing:-.05em;color:#22304f}
+.spec-value{display:block;margin-top:5px;font-family:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif;white-space:nowrap;font-size:clamp(20px,6.4vw,26px);font-weight:700;line-height:1.12;letter-spacing:-.03em;color:#152238}
+.spec-value em{font-style:normal;font-size:.7em;letter-spacing:-.02em}
+.sheet-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;margin-top:40px}
+.sheet-links a{justify-self:center;padding:0 3px 5px;border-bottom:2px solid #20304f;white-space:nowrap;font-size:clamp(13px,3.9vw,17px);font-weight:600;line-height:1.35;letter-spacing:-.04em;text-decoration:none;color:#152238}
+.sheet-sms{display:flex;align-items:center;justify-content:center;gap:13px;min-height:51px;margin-top:36px;border-top:1px solid rgba(21,34,56,.55);border-bottom:1px solid rgba(21,34,56,.55);font-size:clamp(17px,5vw,19px);font-weight:700;letter-spacing:-.04em;text-decoration:none;color:#152238}
+.sms-ic{flex:none;width:27px;height:27px}
+.sheet-actions{display:grid;grid-template-columns:298fr 489fr;gap:7px;margin-top:28px}
+.sheet-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:4px 6px;border-radius:10px;font-size:clamp(17px,5vw,20px);font-weight:700;letter-spacing:-.03em;text-decoration:none;white-space:nowrap}
+.sheet-btn.call{border:1.5px solid #152238;color:#152238}
+.sheet-btn.reserve{background:#de5602;color:#fff}
+.sheet-btn .ico{flex:none;width:20px;height:20px}
+.sheet-btn .arrow{margin-left:1px;font-size:1.02em;line-height:1}
+.sheet-btn:active{transform:translateY(1px)}
+@media(min-width:900px){
+  .hero-top{max-width:560px;margin:0 auto;height:auto;aspect-ratio:864/960}
+  .hero-title{margin-top:4.6vh;font-size:66px}
+  .top-sheet{max-width:560px;margin:0 auto}
+  .top-sheet-inner{max-width:560px;padding:0 16px}
+  .section-nav{max-width:560px;margin:16px auto 0}
+}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 15px;border:1px solid transparent;border-radius:9px;text-decoration:none;text-align:center;font-weight:800;font-size:14px;background:#e9f0eb;color:var(--green)}
 .btn.reserve{background:var(--gold);color:#25200f}
@@ -28,7 +54,6 @@ h2{font-size:clamp(26px,3.2vw,37px);margin-bottom:16px}
 .btn.sms:hover{background:#f2f7f3;filter:none}
 .btn .sms-ico{margin-inline-end:5px;font-size:15px;line-height:1}
 @media(max-width:650px){.actions .btn.sms{grid-column:1/-1}}
-.quick{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font-size:14px}
 .section-nav{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:16px}
 .section-nav a{display:grid;place-items:center;min-height:46px;padding:7px 8px;border:1px solid #bdcec1;border-radius:9px;background:white;text-align:center;text-decoration:none;font-size:14px;font-weight:750}
 .section-nav a:hover{background:#e7efe8;border-color:#809d88}
@@ -71,11 +96,7 @@ tbody tr:last-child>*{border-bottom:0}
 .visit-steps li+li{margin-top:5px}
 footer{border-top:1px solid var(--line);margin-top:44px;padding:18px 0;color:var(--muted);font-size:14px}
 @media(max-width:650px){
-  .header-inner{padding:11px 15px}
   main{padding:12px 12px 30px}
-  .hero{grid-template-columns:1fr;border-radius:15px}
-  .copy{padding:22px}
-  .hero figure{aspect-ratio:1300/726}
   .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
   .actions .btn{padding:8px 4px}
   .section-nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
@@ -86,20 +107,6 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:18px 0;color:var
 .area-guide{margin:0 0 12px}
 .area-guide img{display:block;width:100%;height:auto}
 .area-guide figcaption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px 16px;color:var(--muted);font-size:14px}
-
-/* ── 5순위 · 히어로 핵심 숫자 3칸 ─────────────────────── */
-.hero-facts{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:20px 0 0;padding:16px 0 0;border-top:1px solid #ffffff2e}
-.hero-facts li{min-width:0}
-.hero-facts a{display:block;text-decoration:none;color:inherit}
-.hero-facts a:hover b{text-decoration:underline;text-underline-offset:3px}
-.hero-facts b{display:block;font-size:clamp(18px,2.3vw,26px);line-height:1.15;letter-spacing:-.045em;color:var(--gold);font-weight:850}
-.hero-facts em{font-style:normal;font-size:.62em;font-weight:800;margin-left:2px;letter-spacing:-.02em}
-.hero-facts .fact-label{display:block;margin-top:4px;color:#cfe0d4;font-size:12.5px;font-weight:700;line-height:1.4}
-@media(max-width:650px){
-  .hero-facts{gap:6px;margin-top:16px;padding-top:13px}
-  .hero-facts b{font-size:19px}
-  .hero-facts .fact-label{font-size:11.5px}
-}
 
 /* ── 5순위 · 분양가 표 강조 ───────────────────────────── */
 .price-summary{margin:0 0 10px;padding:10px 14px;background:var(--gold-paper);border:1px solid var(--gold-line);border-radius:10px;color:#5c4a1e;font-size:14.5px;line-height:1.5}
@@ -131,7 +138,8 @@ tbody tr.is-highlight td{font-weight:800}
 
 /* ── 2순위 · 하단 고정 2단 바 ─────────────────────────── */
 main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
-.bottom-bar{position:fixed;z-index:30;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#fffffff2;-webkit-backdrop-filter:saturate(1.4) blur(6px);backdrop-filter:saturate(1.4) blur(6px);border-top:1px solid var(--line);box-shadow:0 -4px 18px #142c2814}
+.bottom-bar{position:fixed;z-index:30;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#fffffff2;-webkit-backdrop-filter:saturate(1.4) blur(6px);backdrop-filter:saturate(1.4) blur(6px);border-top:1px solid var(--line);box-shadow:0 -4px 18px #142c2814;transition:transform .24s ease,opacity .24s ease}
+body.sheet-in-view .bottom-bar{transform:translateY(115%);opacity:0;pointer-events:none}
 .bottom-bar a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:52px;border-radius:11px;text-decoration:none;font-size:15px;font-weight:850;letter-spacing:-.03em;white-space:nowrap}
 .bottom-bar a:hover{filter:brightness(.94)}
 .bottom-bar a:active{transform:translateY(1px)}
@@ -159,36 +167,42 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .popup-close .popup-x{font-size:12.5px;line-height:1;opacity:.75}
 html.popup-open{overflow:hidden}
 @media(max-width:400px){.popup-actions button{font-size:14px;min-height:50px}}
-</style><link rel="preconnect" href="https://www.googletagmanager.com">
+</style><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&display=swap" rel="stylesheet">
 <!-- 내집다오 공통 분석: assets/config.js 에 GA4 / 네이버 애널리틱스 ID를 한 줄로 넣으면 켜집니다.
      n_query·n_keyword·n_rank 등 광고 자동추적 파라미터 보존과 CTA 클릭 기록은 assets/app.js 가 담당합니다. -->
 <script src="./assets/config.js"></script>
 <script src="./assets/app.js" defer></script>
 </head><body data-page="epit">
-<header><div class="header-inner"><strong>내집다오</strong><a data-track="cta_call" data-place="header" href="tel:18440452">1844-0452</a></div></header><main>
-<div class="hero">
-  <div class="copy">
-    <h1>신분평 에피트<br>더웨이시티</h1>
-    <ul class="hero-facts" aria-label="핵심 분양 조건">
-      <li><b>1,000<em>만 원</em></b><span class="fact-label">1차 계약금</span></li>
-      <li><a href="#scale"><b>992<em>세대</em></b><span class="fact-label">단지 규모</span></a></li>
-      <li><b>없음</b><span class="fact-label">전매·거주의무</span></li>
+<section class="hero-top" aria-label="신분평 에피트 더웨이시티">
+  <img class="hero-bg" src="assets/hero-evening.webp" width="1300" height="1542" fetchpriority="high" alt="석양 노을을 배경으로 한 신분평 에피트 더웨이시티 단지 투시도">
+  <div class="hero-inner">
+    <div class="hero-bar"><strong>내집다오</strong><a data-track="cta_call" data-place="hero_top" href="tel:18440452">1844-0452</a></div>
+    <h1 class="hero-title"><span>신분평 에피트</span><span>더웨이시티</span></h1>
+  </div>
+</section>
+<section class="top-sheet" aria-label="핵심 분양 조건과 바로가기">
+  <div class="top-sheet-inner">
+    <ul class="specs">
+      <li><span class="spec-label">1차 계약금</span><strong class="spec-value">1,000<em>만 원</em></strong></li>
+      <li><span class="spec-label">단지 규모</span><strong class="spec-value">992<em>세대</em></strong></li>
+      <li><span class="spec-label">전매제한·거주의무</span><strong class="spec-value">없음</strong></li>
     </ul>
-    <div class="actions">
-      <a class="btn reserve" data-track="cta_form" data-place="hero_reserve" href="https://naver.me/FP81M8tk" target="_blank" rel="noopener">모델하우스 방문예약</a>
-      <a class="btn" data-track="cta_call" data-place="hero_call" href="tel:18440452">1844-0452 전화상담</a>
-      <a class="btn sms" data-track="cta_sms" data-place="hero_sms" href="sms:010-4964-5855?&body=%5B%EC%8B%A0%EB%B6%84%ED%8F%89%20%EC%97%90%ED%94%BC%ED%8A%B8%20%EB%8D%94%EC%9B%A8%EC%9D%B4%EC%8B%9C%ED%8B%B0%5D%20%EB%AA%A8%EB%8D%B8%ED%95%98%EC%9A%B0%EC%8A%A4%20%EC%A3%BC%EC%86%8C%EC%99%80%20%EB%8B%B4%EB%8B%B9%EC%9E%90%20%EB%AA%85%ED%95%A8%20%EB%B6%80%ED%83%81%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4."><span class="sms-ico" aria-hidden="true">💬</span>주소·명함 문자받기</a>
-    </div>
-    <nav class="quick" aria-label="빠른 이동">
+    <nav class="sheet-links" aria-label="빠른 이동">
       <a href="#location">지도·길찾기</a>
       <a href="#prices">분양가·계약조건</a>
       <a href="#plans">타입별 평면도</a>
     </nav>
+    <a class="sheet-sms" data-track="cta_sms" data-place="hero_sms" href="sms:010-4964-5855?&body=%5B%EC%8B%A0%EB%B6%84%ED%8F%89%20%EC%97%90%ED%94%BC%ED%8A%B8%20%EB%8D%94%EC%9B%A8%EC%9D%B4%EC%8B%9C%ED%8B%B0%5D%20%EB%AA%A8%EB%8D%B8%ED%95%98%EC%9A%B0%EC%8A%A4%20%EC%A3%BC%EC%86%8C%EC%99%80%20%EB%8B%B4%EB%8B%B9%EC%9E%90%20%EB%AA%85%ED%95%A8%20%EB%B6%80%ED%83%81%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.">
+      <svg class="sms-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.4c0 4.6-3.9 8.3-9 8.3-1.4 0-2.8-.3-4-.8L3 20.6l1.6-4.2a8 8 0 0 1-1.1-5c0-4.6 3.9-8.3 9-8.3s8.5 3.7 8.5 8.3Z"/><circle cx="7.6" cy="11.4" r=".95" fill="currentColor" stroke="none"/><circle cx="12" cy="11.4" r=".95" fill="currentColor" stroke="none"/><circle cx="16.4" cy="11.4" r=".95" fill="currentColor" stroke="none"/></svg>
+      주소·명함 문자받기
+    </a>
+    <div class="sheet-actions">
+      <a class="sheet-btn call" data-track="cta_call" data-place="hero_call" href="tel:18440452"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.3 3.5h3l1.6 4-2 1.4a11 11 0 0 0 5.2 5.2l1.4-2 4 1.6v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.3 5.7a2 2 0 0 1 2-2.2Z"/></svg>전화상담</a>
+      <a class="sheet-btn reserve" data-track="cta_form" data-place="hero_reserve" href="https://naver.me/FP81M8tk" target="_blank" rel="noopener">모델하우스 방문예약 <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
   </div>
-  <figure>
-    <img src="assets/hero.webp" width="1300" height="726" fetchpriority="high" alt="신분평 에피트 더웨이시티 아파트 외관 투시도"><figcaption>공식 단지 투시도</figcaption>
-  </figure>
-</div>
+</section>
+<main>
 <nav class="section-nav" aria-label="분양 정보">
 <a href="#scale">사업규모</a><a href="#area">입지환경</a><a href="#site-plan">단지 배치도</a><a href="#plans">평형안내</a><a href="#premium">프리미엄 6</a><a href="#community">커뮤니티</a><a href="#prices">분양가·계약</a><a href="#location">방문예약</a>
 </nav>
@@ -322,6 +336,20 @@ html.popup-open{overflow:hidden}
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && !popup.hidden) closePopup();
   });
+})();
+</script>
+<script>
+/* 첫 화면 시트가 보이는 동안에는 고정 하단 바를 숨겨 버튼이 겹치지 않게 한다 */
+(function () {
+  var sheet = document.querySelector(".top-sheet");
+  if (!sheet || !("IntersectionObserver" in window)) return;
+  if (!window.matchMedia("(max-width:899px)").matches) return; // 데스크톱은 하단 바를 항상 표시
+  var io = new IntersectionObserver(function (entries) {
+    for (var i = 0; i < entries.length; i++) {
+      document.body.classList.toggle("sheet-in-view", entries[i].isIntersecting);
+    }
+  }, { threshold: 0.15 });
+  io.observe(sheet);
 })();
 </script>
 </body></html>
