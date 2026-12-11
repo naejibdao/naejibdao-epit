@@ -23,6 +23,11 @@ h2{font-size:clamp(26px,3.2vw,37px);margin-bottom:16px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 15px;border:1px solid transparent;border-radius:9px;text-decoration:none;text-align:center;font-weight:800;font-size:14px;background:#e9f0eb;color:var(--green)}
 .btn.reserve{background:var(--gold);color:#25200f}
 .btn:hover{filter:brightness(.94)}
+/* 💬 주소·명함 문자받기 (2026-12-11) */
+.btn.sms{background:#fff;border:1px solid #a9c2b3;color:var(--green)}
+.btn.sms:hover{background:#f2f7f3;filter:none}
+.btn .sms-ico{margin-inline-end:5px;font-size:15px;line-height:1}
+@media(max-width:650px){.actions .btn.sms{grid-column:1/-1}}
 .quick{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font-size:14px}
 .section-nav{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:16px}
 .section-nav a{display:grid;place-items:center;min-height:46px;padding:7px 8px;border:1px solid #bdcec1;border-radius:9px;background:white;text-align:center;text-decoration:none;font-size:14px;font-weight:750}
@@ -172,6 +177,7 @@ html.popup-open{overflow:hidden}
     <div class="actions">
       <a class="btn reserve" data-track="cta_form" data-place="hero_reserve" href="https://naver.me/FP81M8tk" target="_blank" rel="noopener">모델하우스 방문예약</a>
       <a class="btn" data-track="cta_call" data-place="hero_call" href="tel:18440452">1844-0452 전화상담</a>
+      <a class="btn sms" data-track="cta_sms" data-place="hero_sms" href="sms:010-4964-5855?&body=%5B%EC%8B%A0%EB%B6%84%ED%8F%89%20%EC%97%90%ED%94%BC%ED%8A%B8%20%EB%8D%94%EC%9B%A8%EC%9D%B4%EC%8B%9C%ED%8B%B0%5D%20%EB%AA%A8%EB%8D%B8%ED%95%98%EC%9A%B0%EC%8A%A4%20%EC%A3%BC%EC%86%8C%EC%99%80%20%EB%8B%B4%EB%8B%B9%EC%9E%90%20%EB%AA%85%ED%95%A8%20%EB%B6%80%ED%83%81%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4."><span class="sms-ico" aria-hidden="true">💬</span>주소·명함 문자받기</a>
     </div>
     <nav class="quick" aria-label="빠른 이동">
       <a href="#location">지도·길찾기</a>
@@ -258,7 +264,7 @@ html.popup-open{overflow:hidden}
     <h3>충북 청주시 상당구 용암동 2980번지</h3>
     <p class="note">내비게이션에서 위 주소를 검색해 주세요.</p>
     <a class="btn" data-track="cta_map" data-place="location_map" href="https://map.naver.com/p/search/청주시%20상당구%20용암동%202980" target="_blank" rel="noopener">네이버 지도·길찾기</a>
-    <div class="actions"><a class="btn reserve" data-track="cta_form" data-place="location_form" href="https://naver.me/FP81M8tk" target="_blank" rel="noopener">네이버폼 방문예약</a><a class="btn" data-track="cta_call" data-place="location_call" href="tel:18440452">1844-0452 전화상담</a></div>
+    <div class="actions"><a class="btn reserve" data-track="cta_form" data-place="location_form" href="https://naver.me/FP81M8tk" target="_blank" rel="noopener">네이버폼 방문예약</a><a class="btn" data-track="cta_call" data-place="location_call" href="tel:18440452">1844-0452 전화상담</a><a class="btn sms" data-track="cta_sms" data-place="location_sms" href="sms:010-4964-5855?&body=%5B%EC%8B%A0%EB%B6%84%ED%8F%89%20%EC%97%90%ED%94%BC%ED%8A%B8%20%EB%8D%94%EC%9B%A8%EC%9D%B4%EC%8B%9C%ED%8B%B0%5D%20%EB%AA%A8%EB%8D%B8%ED%95%98%EC%9A%B0%EC%8A%A4%20%EC%A3%BC%EC%86%8C%EC%99%80%20%EB%8B%B4%EB%8B%B9%EC%9E%90%20%EB%AA%85%ED%95%A8%20%EB%B6%80%ED%83%81%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4."><span class="sms-ico" aria-hidden="true">💬</span>주소·명함 문자받기</a></div>
     <ol class="visit-steps">
       <li>네이버폼에 방문 희망 날짜와 시간을 남겨 주세요.</li>
       <li>방문 가능 시간과 주차장 입구는 전화로 확인해 주세요.</li>
