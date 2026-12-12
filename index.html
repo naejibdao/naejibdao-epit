@@ -167,6 +167,99 @@ body.sheet-in-view .bottom-bar{transform:translateY(115%);opacity:0;pointer-even
 .popup-close .popup-x{font-size:12.5px;line-height:1;opacity:.75}
 html.popup-open{overflow:hidden}
 @media(max-width:400px){.popup-actions button{font-size:14px;min-height:50px}}
+
+/* ── 관심 등록 모달 (2026-12-12) ────────────────────────── */
+.reg-overlay{position:fixed;inset:0;z-index:10000;display:flex;align-items:flex-end;justify-content:center;background:rgba(22,17,13,.55);overflow:hidden}
+.reg-overlay[hidden]{display:none}
+html.reg-open{overflow:hidden}
+.reg-sheet{position:relative;display:flex;flex-direction:column;width:100%;max-height:93vh;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -14px 44px rgba(0,0,0,.3);animation:reg-up .26s ease-out}
+@keyframes reg-up{from{transform:translateY(26px);opacity:.55}to{transform:none;opacity:1}}
+.reg-head{position:relative;flex:none;padding:22px 22px 20px;background:#f4f1ea;border-bottom:1px solid #e9e5dc;border-radius:22px 22px 0 0}
+.reg-kicker{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.3em;color:#7d776e}
+.reg-title{margin:0;font-size:30px;font-weight:800;line-height:1.15;letter-spacing:-.045em;color:#2d2622}
+.reg-x{position:absolute;top:18px;right:16px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #dad4c9;border-radius:50%;background:#fff;color:#2d2622;font:inherit;font-size:17px;line-height:1;cursor:pointer}
+.reg-x:hover{background:#fbfaf7}
+.reg-x:focus-visible{outline:3px solid #ad7419;outline-offset:2px}
+.reg-scroll{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:22px 22px calc(24px + env(safe-area-inset-bottom))}
+.reg-badge{display:inline-flex;align-items:center;gap:7px;margin:0 0 16px;padding:7px 14px;border-radius:999px;background:#eaf2ec;color:#2f6b45;font-size:14px;font-weight:700;letter-spacing:-.02em}
+.reg-dot{flex:none;width:8px;height:8px;border-radius:50%;background:#2fa35b}
+.reg-lead{margin:0 0 10px;font-size:23px;font-weight:800;line-height:1.34;letter-spacing:-.045em;color:#2d2622}
+.reg-sub{margin:0 0 16px;font-size:15px;line-height:1.6;letter-spacing:-.02em;color:#7a736a}
+.reg-tel{display:inline-flex;align-items:center;gap:8px;margin:0 0 26px;font-size:16px;font-weight:600;letter-spacing:-.02em;color:#2d2622;text-decoration:none}
+.reg-tel strong{font-weight:800;font-variant-numeric:tabular-nums}
+.reg-tel-ic{flex:none;width:19px;height:19px}
+.reg-field{margin:0 0 16px}
+.reg-label{display:block;margin:0 0 8px;font-size:16px;font-weight:800;letter-spacing:-.03em;color:#2d2622}
+.reg-req,.reg-opt{margin-left:4px;font-size:13px;font-weight:600;letter-spacing:0}
+.reg-req{color:#8a8580}
+.reg-opt{color:#a8a29a}
+.reg-input,.reg-select,.reg-date{width:100%;min-height:58px;padding:14px 16px;border:1px solid #ded9d0;border-radius:12px;background:#fff;color:#2d2622;font:inherit;font-size:16px;letter-spacing:-.02em}
+.reg-input::placeholder{color:#b3ada4}
+.reg-input:focus,.reg-select:focus,.reg-date:focus{outline:none;border-color:#2d2622;box-shadow:0 0 0 3px rgba(45,38,34,.09)}
+.reg-input.is-invalid,.reg-select.is-invalid,.reg-date.is-invalid{border-color:#c0392b;box-shadow:0 0 0 3px rgba(192,57,43,.09)}
+.reg-select{appearance:none;-webkit-appearance:none;padding-right:46px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b645d' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 9l7 7 7-7'/></svg>");background-repeat:no-repeat;background-position:right 16px center;background-size:16px 16px;cursor:pointer}
+.reg-select.is-empty{color:#b3ada4}
+.reg-date-wrap{position:relative}
+.reg-date{position:relative;padding-right:52px;color:transparent;cursor:pointer}
+.reg-date.is-filled{color:#2d2622}
+.reg-date:not(.is-filled)::-webkit-datetime-edit{color:transparent}
+.reg-date::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer}
+.reg-date-ph{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:16px;color:#b3ada4;pointer-events:none}
+.reg-date.is-filled+.reg-date-ph{display:none}
+.reg-date-ic{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:#8a8580;pointer-events:none}
+.reg-err{margin:7px 0 0;font-size:13px;font-weight:600;letter-spacing:-.02em;color:#c0392b}
+.reg-err[hidden]{display:none}
+.reg-consent{margin:22px 0 0;padding:16px 16px 18px;border-radius:12px;background:#f6f5f2}
+.reg-consent-row{display:flex;align-items:flex-start;gap:8px}
+.reg-check{position:relative;display:flex;flex:1 1 auto;min-width:0;align-items:flex-start;gap:10px;cursor:pointer}
+.reg-check input{position:absolute;left:0;top:0;width:26px;height:26px;margin:0;opacity:0;pointer-events:none}
+.reg-box{flex:none;position:relative;width:26px;height:26px;margin-top:1px;border:1.5px solid #cfc9bf;border-radius:7px;background:#fff;transition:background .15s,border-color .15s}
+.reg-check input:checked+.reg-box{background:#2d2622;border-color:#2d2622}
+.reg-check input:checked+.reg-box::after{content:"";position:absolute;left:8px;top:4px;width:7px;height:12px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.reg-check input:focus-visible+.reg-box{outline:3px solid #ad7419;outline-offset:2px}
+.reg-box.is-invalid{border-color:#c0392b}
+.reg-consent-label{font-size:15.5px;font-weight:600;line-height:1.45;letter-spacing:-.03em;color:#2d2622}
+.reg-more{flex:0 0 auto;min-width:52px;margin-left:auto;padding:1px 0;border:0;background:none;color:#5c5651;font:inherit;font-size:13.5px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;text-align:right;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;cursor:pointer}
+.reg-more:focus-visible{outline:3px solid #ad7419;outline-offset:2px}
+.reg-consent-sep{height:1px;margin:13px 0;background:#e3dfd7}
+.reg-ads-note{margin:10px 0 0 36px;font-size:14px;line-height:1.62;letter-spacing:-.02em;color:#6f6862}
+.reg-detail{margin:12px 0 0;padding:14px 15px;border:1px solid #e3dfd7;border-radius:10px;background:#fff;font-size:13.5px;line-height:1.66;letter-spacing:-.02em;color:#5c5651}
+.reg-detail[hidden]{display:none}
+.reg-detail dl{margin:0}
+.reg-detail dt{margin:9px 0 2px;font-weight:800;color:#3a332e}
+.reg-detail dt:first-child{margin-top:0}
+.reg-detail dd{margin:0}
+.reg-detail a{color:#3a332e;font-weight:700}
+.reg-submit{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:60px;margin:22px 0 0;padding:12px 18px;border:0;border-radius:12px;background:#2d2622;color:#fff;font:inherit;font-size:18px;font-weight:800;letter-spacing:-.03em;cursor:pointer}
+.reg-submit:hover{background:#3a322c}
+.reg-submit:disabled{cursor:progress;opacity:.76}
+.reg-submit .reg-arrow{font-size:19px;line-height:1}
+.reg-spin{width:17px;height:17px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:reg-spin .7s linear infinite}
+@keyframes reg-spin{to{transform:rotate(360deg)}}
+.reg-error{margin:16px 0 0;padding:13px 15px;border:1px solid #e8c4be;border-radius:10px;background:#fdf3f1;font-size:14px;font-weight:600;line-height:1.6;letter-spacing:-.02em;color:#8e2f22}
+.reg-error[hidden]{display:none}
+.reg-error a{color:#8e2f22;font-weight:800}
+.reg-done{padding:36px 4px 8px;text-align:center}
+.reg-done[hidden]{display:none}
+.reg-done-ic{display:grid;place-items:center;width:66px;height:66px;margin:0 auto 18px;border-radius:50%;background:#eaf2ec;color:#2fa35b;font-size:30px;font-weight:800;line-height:1}
+.reg-done h3{margin:0 0 8px;font-size:23px;font-weight:800;line-height:1.3;letter-spacing:-.045em;color:#2d2622}
+.reg-done p{margin:0 0 24px;font-size:15.5px;line-height:1.6;letter-spacing:-.02em;color:#7a736a}
+.reg-done-call{display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;border-radius:12px;background:#2d2622;color:#fff;text-decoration:none;font-size:17px;font-weight:800;letter-spacing:-.03em}
+.reg-done-close{width:100%;min-height:54px;margin:10px 0 0;border:1px solid #ded9d0;border-radius:12px;background:#fff;color:#2d2622;font:inherit;font-size:16px;font-weight:700;letter-spacing:-.03em;cursor:pointer}
+@media(min-width:700px){
+  .reg-overlay{align-items:center;padding:24px}
+  .reg-sheet{max-width:470px;max-height:88vh;border-radius:20px;box-shadow:0 24px 70px rgba(0,0,0,.36)}
+  .reg-head{padding:24px 26px 20px;border-radius:20px 20px 0 0}
+  .reg-scroll{padding:24px 26px 28px}
+  .reg-lead{font-size:24px}
+}
+@media(max-width:380px){
+  .reg-head{padding:20px 18px 18px}
+  .reg-scroll{padding:20px 18px 22px}
+  .reg-title{font-size:27px}
+  .reg-lead{font-size:21px}
+  .reg-ads-note{margin-left:0}
+}
 </style><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&display=swap" rel="stylesheet">
 <!-- 내집다오 공통 분석: assets/config.js 에 GA4 / 네이버 애널리틱스 ID를 한 줄로 넣으면 켜집니다.
      n_query·n_keyword·n_rank 등 광고 자동추적 파라미터 보존과 CTA 클릭 기록은 assets/app.js 가 담당합니다. -->
@@ -198,7 +291,7 @@ html.popup-open{overflow:hidden}
     </a>
     <div class="sheet-actions">
       <a class="sheet-btn call" data-track="cta_call" data-place="hero_call" href="tel:18440452"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.3 3.5h3l1.6 4-2 1.4a11 11 0 0 0 5.2 5.2l1.4-2 4 1.6v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.3 5.7a2 2 0 0 1 2-2.2Z"/></svg>전화상담</a>
-      <a class="sheet-btn reserve" data-track="cta_form" data-place="hero_reserve" href="https://naver.me/FP81M8tk" target="_blank" rel="noopener">모델하우스 방문예약 <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="sheet-btn reserve" data-register data-track="cta_form" data-place="hero_reserve" href="#register">모델하우스 방문예약 <span class="arrow" aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -278,9 +371,9 @@ html.popup-open{overflow:hidden}
     <h3>충북 청주시 상당구 용암동 2980번지</h3>
     <p class="note">내비게이션에서 위 주소를 검색해 주세요.</p>
     <a class="btn" data-track="cta_map" data-place="location_map" href="https://map.naver.com/p/search/청주시%20상당구%20용암동%202980" target="_blank" rel="noopener">네이버 지도·길찾기</a>
-    <div class="actions"><a class="btn reserve" data-track="cta_form" data-place="location_form" href="https://naver.me/FP81M8tk" target="_blank" rel="noopener">네이버폼 방문예약</a><a class="btn" data-track="cta_call" data-place="location_call" href="tel:18440452">1844-0452 전화상담</a><a class="btn sms" data-track="cta_sms" data-place="location_sms" href="sms:010-4964-5855?&body=%5B%EC%8B%A0%EB%B6%84%ED%8F%89%20%EC%97%90%ED%94%BC%ED%8A%B8%20%EB%8D%94%EC%9B%A8%EC%9D%B4%EC%8B%9C%ED%8B%B0%5D%20%EB%AA%A8%EB%8D%B8%ED%95%98%EC%9A%B0%EC%8A%A4%20%EC%A3%BC%EC%86%8C%EC%99%80%20%EB%8B%B4%EB%8B%B9%EC%9E%90%20%EB%AA%85%ED%95%A8%20%EB%B6%80%ED%83%81%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4."><span class="sms-ico" aria-hidden="true">💬</span>주소·명함 문자받기</a></div>
+    <div class="actions"><a class="btn reserve" data-register data-track="cta_form" data-place="location_form" href="#register">방문예약 신청</a><a class="btn" data-track="cta_call" data-place="location_call" href="tel:18440452">1844-0452 전화상담</a><a class="btn sms" data-track="cta_sms" data-place="location_sms" href="sms:010-4964-5855?&body=%5B%EC%8B%A0%EB%B6%84%ED%8F%89%20%EC%97%90%ED%94%BC%ED%8A%B8%20%EB%8D%94%EC%9B%A8%EC%9D%B4%EC%8B%9C%ED%8B%B0%5D%20%EB%AA%A8%EB%8D%B8%ED%95%98%EC%9A%B0%EC%8A%A4%20%EC%A3%BC%EC%86%8C%EC%99%80%20%EB%8B%B4%EB%8B%B9%EC%9E%90%20%EB%AA%85%ED%95%A8%20%EB%B6%80%ED%83%81%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4."><span class="sms-ico" aria-hidden="true">💬</span>주소·명함 문자받기</a></div>
     <ol class="visit-steps">
-      <li>네이버폼에 방문 희망 날짜와 시간을 남겨 주세요.</li>
+      <li>관심 등록 창에 방문 희망 날짜와 시간을 남겨 주세요.</li>
       <li>방문 가능 시간과 주차장 입구는 전화로 확인해 주세요.</li>
     </ol>
   </div>
@@ -297,17 +390,127 @@ html.popup-open{overflow:hidden}
 </main>
 <nav class="bottom-bar" aria-label="전화상담 및 방문예약">
   <a class="bar-call" data-track="cta_call" data-place="bottom_bar" href="tel:18440452" aria-label="1844-0452 전화상담"><span class="bar-ico" aria-hidden="true">☎</span>1844-0452 전화상담</a>
-  <a class="bar-reserve" data-track="cta_form" data-place="bottom_bar" href="https://naver.me/FP81M8tk" target="_blank" rel="noopener" aria-label="네이버폼 모델하우스 방문예약 (새 탭)"><span class="bar-ico" aria-hidden="true">📝</span>방문예약</a>
+  <a class="bar-reserve" data-register data-track="cta_form" data-place="bottom_bar" href="#register" aria-label="관심 등록·모델하우스 방문예약"><span class="bar-ico" aria-hidden="true">📝</span>방문예약</a>
 </nav>
-<!-- 첫 화면 이벤트 팝업: 이미지를 누르면 신분평 네이버 폼 방문예약이 새 창으로 열립니다. -->
+<!-- 첫 화면 이벤트 팝업: 이미지를 누르면 관심 등록 창이 열립니다. -->
 <div class="popup-overlay" id="epitPopup" role="dialog" aria-modal="true" aria-label="신분평 에피트 더웨이시티 방문예약 안내" hidden>
   <div class="popup-box">
-    <a class="popup-link" href="https://naver.me/FP81M8tk" target="_blank" rel="noopener noreferrer" data-track="cta_form" data-place="popup_image" aria-label="신분평 에피트 더웨이시티 모델하우스 방문예약 - 네이버폼 새 창 열기">
+    <a class="popup-link" href="#register" data-register data-track="cta_form" data-place="popup_image" aria-label="신분평 에피트 더웨이시티 관심 등록 창 열기">
       <img src="assets/popup-epit.webp" width="1086" height="1448" decoding="async" alt="신분평 에피트 더웨이시티 선착순 동호지정 · 1차 계약금 1천만 원 · 모델하우스 방문예약">
     </a>
     <div class="popup-actions">
       <button type="button" class="popup-hide">오늘 하루 보지 않기</button>
       <button type="button" class="popup-close">닫기 <span class="popup-x" aria-hidden="true">✕</span></button>
+    </div>
+  </div>
+</div>
+<div class="reg-overlay" id="epitRegister" hidden>
+  <div class="reg-sheet" role="dialog" aria-modal="true" aria-labelledby="regTitle" aria-describedby="regLead">
+    <div class="reg-head">
+      <p class="reg-kicker">REGISTER</p>
+      <h2 class="reg-title" id="regTitle">관심 등록</h2>
+      <button type="button" class="reg-x" id="regClose" aria-label="관심 등록 창 닫기">✕</button>
+    </div>
+    <div class="reg-scroll" id="regScroll">
+      <form id="regForm" class="reg-form" novalidate>
+        <p class="reg-badge"><span class="reg-dot" aria-hidden="true"></span>담당 대표 번호</p>
+        <p class="reg-lead" id="regLead">연락처를 남겨 주시면<br>담당자가 직접 연락드립니다</p>
+        <p class="reg-sub">관심 타입을 함께 알려 주시면 맞춰서 안내해 드립니다.</p>
+        <a class="reg-tel" href="tel:18440452" data-track="cta_call" data-place="register_modal"><svg class="reg-tel-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.3 3.5h3l1.6 4-2 1.4a11 11 0 0 0 5.2 5.2l1.4-2 4 1.6v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.3 5.7a2 2 0 0 1 2-2.2Z"/></svg>바로 전화 상담 <strong>1844-0452</strong></a>
+
+        <div class="reg-field">
+          <label class="reg-label" for="regName">이름 <span class="reg-req">필수</span></label>
+          <input class="reg-input" id="regName" name="name" type="text" placeholder="이름을 입력해 주세요" autocomplete="name" maxlength="30" required aria-describedby="regNameErr">
+          <p class="reg-err" id="regNameErr" hidden>이름을 입력해 주세요.</p>
+        </div>
+
+        <div class="reg-field">
+          <label class="reg-label" for="regPhone">휴대폰 번호 <span class="reg-req">필수</span></label>
+          <input class="reg-input" id="regPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-1234-5678" maxlength="13" required aria-describedby="regPhoneErr">
+          <p class="reg-err" id="regPhoneErr" hidden>휴대폰 번호를 정확히 입력해 주세요.</p>
+        </div>
+
+        <div class="reg-field">
+          <label class="reg-label" for="regType">관심 타입 <span class="reg-opt">선택</span></label>
+          <select class="reg-select" id="regType" name="type">
+            <option value="">아직 정하지 않았어요</option>
+            <option value="59A 타입 (59㎡)">59A 타입 (59㎡)</option>
+            <option value="59B 타입 (59㎡)">59B 타입 (59㎡)</option>
+            <option value="75A 타입 (75㎡)">75A 타입 (75㎡)</option>
+            <option value="75B 타입 (75㎡)">75B 타입 (75㎡)</option>
+            <option value="84A 타입 (84㎡)">84A 타입 (84㎡)</option>
+            <option value="84B 타입 (84㎡)">84B 타입 (84㎡)</option>
+            <option value="112 타입 (112㎡)">112 타입 (112㎡)</option>
+          </select>
+        </div>
+
+        <div class="reg-field">
+          <label class="reg-label" for="regDate">방문 예약일 <span class="reg-opt">선택</span></label>
+          <span class="reg-date-wrap">
+            <input class="reg-date" id="regDate" name="visit_date" type="date" aria-label="방문 예약일">
+            <span class="reg-date-ph" aria-hidden="true">날짜 선택</span>
+            <svg class="reg-date-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>
+          </span>
+        </div>
+
+        <div class="reg-field">
+          <label class="reg-label" for="regTime">방문 시간 <span class="reg-opt">선택</span></label>
+          <select class="reg-select is-empty" id="regTime" name="visit_time">
+            <option value="">시간 선택</option>
+            <option value="오전 (10:00~12:00)">오전 (10:00~12:00)</option>
+            <option value="오후 이른 시간 (12:00~15:00)">오후 이른 시간 (12:00~15:00)</option>
+            <option value="오후 늦은 시간 (15:00~18:00)">오후 늦은 시간 (15:00~18:00)</option>
+          </select>
+        </div>
+
+        <div class="reg-consent">
+          <div class="reg-consent-row">
+            <label class="reg-check">
+              <input type="checkbox" id="regAgreePrivacy" name="agree_privacy" required>
+              <span class="reg-box" id="regPrivacyBox" aria-hidden="true"></span>
+              <span class="reg-consent-label">개인정보 수집·이용 및 처리 위탁에 관한 동의 <span class="reg-req">필수</span></span>
+            </label>
+            <button type="button" class="reg-more" id="regMore" aria-expanded="false" aria-controls="regDetail">내용보기</button>
+          </div>
+          <p class="reg-err" id="regPrivacyErr" hidden>개인정보 수집·이용에 동의해 주세요.</p>
+          <div class="reg-detail" id="regDetail" hidden>
+            <dl>
+              <dt>수집·이용 목적</dt>
+              <dd>신분평 에피트 더웨이시티 분양 상담, 관심고객 등록, 모델하우스 방문예약 및 일정 안내</dd>
+              <dt>수집 항목</dt>
+              <dd>필수: 이름, 휴대폰 번호<br>선택: 관심 타입, 방문 예약일, 방문 시간, 광고성 정보 수신 동의 여부</dd>
+              <dt>보유 및 이용 기간</dt>
+              <dd>관심 등록일로부터 1년 또는 분양 완료 시까지(먼저 도래하는 시점). 동의 철회·삭제 요청 시 지체 없이 파기합니다.</dd>
+              <dt>처리 위탁 및 국외 이전</dt>
+              <dd>제출 내용의 이메일 전달을 위해 FormSubmit(FormSubmit.co, 미국)에 처리를 위탁합니다. 이전 항목은 위 수집 항목과 같고, 제출 시점에 전송되어 전달 목적 달성 시까지 보관됩니다.</dd>
+              <dt>동의를 거부할 권리</dt>
+              <dd>동의를 거부할 수 있으나, 필수 항목에 동의하지 않으면 관심 등록이 어렵습니다.</dd>
+            </dl>
+            <p style="margin:10px 0 0"><a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침 전체 보기</a></p>
+          </div>
+
+          <div class="reg-consent-sep"></div>
+
+          <label class="reg-check">
+            <input type="checkbox" id="regAgreeAds" name="agree_ads">
+            <span class="reg-box" aria-hidden="true"></span>
+            <span class="reg-consent-label">광고성 정보 수신 동의 <span class="reg-opt">선택</span></span>
+          </label>
+          <p class="reg-ads-note">신분평 에피트 더웨이시티 분양 상담사가 분양 일정, 견본주택 행사, 분양 조건 등 광고성 정보를 문자·전화로 안내하는 데 동의합니다(신분평 에피트 더웨이시티 분양 완료 시까지 이용). 동의하지 않아도 관심고객 등록이 가능하며, 동의 후에도 언제든 담당 상담사에게 요청해 수신을 거부할 수 있습니다.</p>
+        </div>
+
+        <p class="reg-error" id="regError" role="alert" hidden>등록 접수 중 문제가 발생했습니다. 잠시 후 다시 시도하시거나 <a href="tel:18440452">1844-0452</a>로 전화 주세요.</p>
+
+        <button type="submit" class="reg-submit" id="regSubmit">관심 등록하기 <span class="reg-arrow" aria-hidden="true">→</span></button>
+      </form>
+
+      <div class="reg-done" id="regDone" role="status" aria-live="polite" hidden>
+        <div class="reg-done-ic" aria-hidden="true">✓</div>
+        <h3>관심 등록이 완료되었습니다</h3>
+        <p>확인 후 빠르게 연락드리겠습니다.</p>
+        <a class="reg-done-call" href="tel:18440452" data-track="cta_call" data-place="register_done">1844-0452 전화 상담</a>
+        <button type="button" class="reg-done-close" id="regDoneClose">확인</button>
+      </div>
     </div>
   </div>
 </div>
@@ -349,6 +552,291 @@ html.popup-open{overflow:hidden}
     }
   }, { threshold: 0.15 });
   io.observe(actions);
+})();
+</script>
+<script>
+/* 관심 등록 모달 (2026-12-12)
+   - 홈페이지 안에서 바로 입력·제출, FormSubmit 을 거쳐 네이버 메일(1ksy5855@naver.com)로 전달
+   - 기존 data-track 추적은 그대로 두고, 제출 성공 시 GA4·네이버 애널리틱스 전환 이벤트를 기록 */
+(function () {
+  "use strict";
+  var overlay = document.getElementById("epitRegister");
+  if (!overlay) return;
+
+  var scrollBox = document.getElementById("regScroll");
+  var form = document.getElementById("regForm");
+  var doneBox = document.getElementById("regDone");
+  var nameEl = document.getElementById("regName");
+  var phoneEl = document.getElementById("regPhone");
+  var typeEl = document.getElementById("regType");
+  var dateEl = document.getElementById("regDate");
+  var timeEl = document.getElementById("regTime");
+  var privacyEl = document.getElementById("regAgreePrivacy");
+  var privacyBox = document.getElementById("regPrivacyBox");
+  var adsEl = document.getElementById("regAgreeAds");
+  var nameErr = document.getElementById("regNameErr");
+  var phoneErr = document.getElementById("regPhoneErr");
+  var privacyErr = document.getElementById("regPrivacyErr");
+  var errorBox = document.getElementById("regError");
+  var submitBtn = document.getElementById("regSubmit");
+  var submitHTML = submitBtn.innerHTML;
+  var moreBtn = document.getElementById("regMore");
+  var detail = document.getElementById("regDetail");
+  var doneClose = document.getElementById("regDoneClose");
+  var ENDPOINT = "https://formsubmit.co/ajax/1ksy5855@naver.com";
+
+  var lastFocus = null;
+  var submitting = false;
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+  /* 오늘 이전 날짜는 고를 수 없게 */
+  var now = new Date();
+  if (dateEl) dateEl.min = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+
+  /* ── 휴대폰 번호 자동 하이픈 ── */
+  function formatPhone(v) {
+    var n = (v || "").replace(/\D/g, "");
+    if (n.length > 11) n = n.slice(0, 11);
+    if (n.length < 4) return n;
+    if (n.length < 7) return n.slice(0, 3) + "-" + n.slice(3);
+    if (n.length < 11) return n.slice(0, 3) + "-" + n.slice(3, 6) + "-" + n.slice(6);
+    return n.slice(0, 3) + "-" + n.slice(3, 7) + "-" + n.slice(7);
+  }
+
+  function syncSelect(el) {
+    if (!el) return;
+    el.classList.toggle("is-empty", el.value === "");
+  }
+  function syncDate() {
+    if (!dateEl) return;
+    dateEl.classList.toggle("is-filled", !!dateEl.value);
+  }
+
+  phoneEl.value = "";
+  phoneEl.addEventListener("input", function () {
+    phoneEl.value = formatPhone(phoneEl.value);
+    clearErr(phoneEl, phoneErr);
+  });
+  nameEl.addEventListener("input", function () { clearErr(nameEl, nameErr); });
+  timeEl.addEventListener("change", function () { syncSelect(timeEl); });
+  if (dateEl) {
+    dateEl.addEventListener("change", syncDate);
+    dateEl.addEventListener("input", syncDate);
+  }
+  privacyEl.addEventListener("change", function () {
+    if (privacyEl.checked) {
+      privacyErr.hidden = true;
+      privacyBox.classList.remove("is-invalid");
+    }
+  });
+
+  /* ── 내용보기 접기/펼치기 ── */
+  moreBtn.addEventListener("click", function () {
+    var willOpen = detail.hidden;
+    detail.hidden = !willOpen;
+    moreBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+    moreBtn.textContent = willOpen ? "접기" : "내용보기";
+  });
+
+  /* ── 열기 / 닫기 ── */
+  function openModal(trigger) {
+    lastFocus = trigger || document.activeElement;
+    var popup = document.getElementById("epitPopup");
+    if (popup && !popup.hidden) {
+      popup.hidden = true;
+      document.documentElement.classList.remove("popup-open");
+    }
+    if (!doneBox.hidden) resetForm();
+    errorBox.hidden = true;
+    overlay.hidden = false;
+    document.documentElement.classList.add("reg-open");
+    if (scrollBox) scrollBox.scrollTop = 0;
+    var sheetEl = overlay.querySelector(".reg-sheet");
+    if (sheetEl) {
+      if (!sheetEl.hasAttribute("tabindex")) sheetEl.setAttribute("tabindex", "-1");
+      setTimeout(function () { try { sheetEl.focus({ preventScroll: true }); } catch (e) { sheetEl.focus(); } }, 80);
+    }
+  }
+
+  function closeModal() {
+    overlay.hidden = true;
+    document.documentElement.classList.remove("reg-open");
+    if (lastFocus && lastFocus.focus) {
+      try { lastFocus.focus({ preventScroll: true }); } catch (e) { lastFocus.focus(); }
+    }
+  }
+
+  function resetForm() {
+    form.reset();
+    phoneEl.value = "";
+    clearErr(nameEl, nameErr);
+    clearErr(phoneEl, phoneErr);
+    privacyErr.hidden = true;
+    privacyBox.classList.remove("is-invalid");
+    errorBox.hidden = true;
+    syncSelect(timeEl);
+    syncDate();
+    detail.hidden = true;
+    moreBtn.setAttribute("aria-expanded", "false");
+    moreBtn.textContent = "내용보기";
+    submitBtn.innerHTML = submitHTML;
+    submitBtn.disabled = false;
+    submitting = false;
+    form.hidden = false;
+    doneBox.hidden = true;
+  }
+
+  document.addEventListener("click", function (e) {
+    var el = e.target;
+    while (el && el !== document) {
+      if (el.getAttribute && el.hasAttribute("data-register")) {
+        e.preventDefault();
+        openModal(el);
+        return;
+      }
+      el = el.parentNode;
+    }
+  });
+
+  document.getElementById("regClose").addEventListener("click", closeModal);
+  doneClose.addEventListener("click", closeModal);
+  overlay.addEventListener("click", function (e) { if (e.target === overlay) closeModal(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !overlay.hidden) closeModal();
+  });
+
+  /* ── 오류 표시 ── */
+  function showErr(input, msgEl) {
+    input.classList.add("is-invalid");
+    if (msgEl) msgEl.hidden = false;
+  }
+  function clearErr(input, msgEl) {
+    input.classList.remove("is-invalid");
+    if (msgEl) msgEl.hidden = true;
+  }
+
+  /* ── 유입경로 ── */
+  function intakePath() {
+    var p = (window.NJD && window.NJD.params) || {};
+    var bits = [window.location.href];
+    var extra = [];
+    for (var k in p) {
+      if (Object.prototype.hasOwnProperty.call(p, k) && p[k]) extra.push(k + "=" + p[k]);
+    }
+    if (extra.length) bits.push("유입파라미터: " + extra.join("&"));
+    if (document.referrer) bits.push("이전페이지: " + document.referrer);
+    return bits.join(" | ");
+  }
+
+  /* ── 전환 이벤트 ── */
+  function trackSubmit(info) {
+    if (window.njdTrack) {
+      window.njdTrack("cta_form_submit", {
+        cta_place: "register_modal",
+        interest_type: info.type,
+        visit_reserved: info.visit,
+        ads_agree: info.ads
+      });
+      window.njdTrack("generate_lead", {
+        lead_source: "epit_register_modal",
+        interest_type: info.type,
+        visit_reserved: info.visit
+      });
+    }
+    try {
+      if (window.wcs && window.wcs.trans && window.NJD_CONFIG && window.NJD_CONFIG.naverConvId) {
+        window.wcs.trans({ type: "conv", conv: window.NJD_CONFIG.naverConvId });
+      }
+    } catch (e) { /* 네이버 애널리틱스 전환ID 미설정 시 무시 */ }
+  }
+
+  /* ── 제출 ── */
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (submitting) return;
+
+    errorBox.hidden = true;
+    var name = (nameEl.value || "").replace(/\s+/g, " ").trim();
+    var digits = (phoneEl.value || "").replace(/\D/g, "");
+    var firstBad = null;
+
+    if (!name) { showErr(nameEl, nameErr); firstBad = firstBad || nameEl; } else { clearErr(nameEl, nameErr); }
+    if (!/^0\d{8,10}$/.test(digits)) { showErr(phoneEl, phoneErr); firstBad = firstBad || phoneEl; } else { clearErr(phoneEl, phoneErr); }
+    if (!privacyEl.checked) {
+      privacyErr.hidden = false;
+      privacyBox.classList.add("is-invalid");
+      firstBad = firstBad || privacyEl;
+    } else {
+      privacyErr.hidden = true;
+      privacyBox.classList.remove("is-invalid");
+    }
+
+    if (firstBad) {
+      try { firstBad.focus(); } catch (e2) {}
+      return;
+    }
+
+    var payload = {
+      _subject: "[신분평 에피트] 관심고객 등록 - " + name,
+      _template: "table",
+      _captcha: "false",
+      "이름": name,
+      "휴대폰 번호": formatPhone(digits),
+      "관심 타입": typeEl.value || "아직 정하지 않았어요",
+      "방문 예약일": dateEl.value || "미지정",
+      "방문 시간": timeEl.value || "미지정",
+      "광고성 정보 수신 동의": adsEl.checked ? "동의" : "미동의",
+      "유입경로": intakePath()
+    };
+
+    submitting = true;
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<span class="reg-spin" aria-hidden="true"></span>등록 중…';
+
+    var timer = null;
+    var ctrl = null;
+    var opts = {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload)
+    };
+    if (window.fetch && typeof AbortController === "function") {
+      ctrl = new AbortController();
+      opts.signal = ctrl.signal;
+      timer = setTimeout(function () { try { ctrl.abort(); } catch (e3) {} }, 20000);
+    }
+
+    fetch(ENDPOINT, opts)
+      .then(function (res) {
+        return res.json().catch(function () { return { success: res.ok ? "true" : "false" }; });
+      })
+      .then(function (res) {
+        if (timer) clearTimeout(timer);
+        var ok = res && (res.success === true || res.success === "true");
+        if (!ok) throw new Error((res && res.message) || "submit_failed");
+        trackSubmit({ type: payload["관심 타입"], visit: payload["방문 예약일"] !== "미지정" ? "y" : "n", ads: payload["광고성 정보 수신 동의"] });
+        form.hidden = true;
+        doneBox.hidden = false;
+        submitting = false;
+        submitBtn.innerHTML = submitHTML;
+        submitBtn.disabled = false;
+        if (scrollBox) scrollBox.scrollTop = 0;
+        try { doneClose.focus(); } catch (e4) {}
+      })
+      .catch(function () {
+        if (timer) clearTimeout(timer);
+        submitting = false;
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = submitHTML;
+        errorBox.hidden = false;
+        try { errorBox.scrollIntoView({ block: "nearest" }); } catch (e5) {}
+      });
+  });
+
+  /* 초기 상태 */
+  syncSelect(timeEl);
+  syncDate();
 })();
 </script>
 </body></html>

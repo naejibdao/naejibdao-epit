@@ -12,6 +12,11 @@ window.NJD_CONFIG = {
   ga4MeasurementId: "G-RP8Q4GQDVM",   // ← 예: "G-ABC1234XYZ"
   naverAnalyticsId: "1fe44cb53b018b0",   // ← 예: "1234567"
 
+  // 네이버 애널리틱스 전환(관심 등록 완료) 기록용 전환ID.
+  // 네이버 애널리틱스 > 전환 관리에서 전환을 만들면 나오는 값을 넣으면 켜집니다.
+  // 비워 두면 GA4(generate_lead) 이벤트만 기록됩니다.
+  naverConvId: "",
+
   // 광고 유입 파라미터 보존 목록 (네이버 검색광고 자동추적 + UTM)
   trackKeys: [
     "n_query", "n_keyword", "n_rank", "n_media", "n_ad_group", "n_ad",
